@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đấu trường ôn tập HK1</title>
+<meta name="claude:search" content="Trò chơi ôn tập cuối học kỳ 1 lớp 7 theo phong cách đấu trường MOBA: chọn tướng, chọn đường trên bản đồ ba đường và trả lời câu hỏi để phá trụ địch. Có bài văn biểu cảm gợi ý cho từng đề. Ôn đủ các môn: Ngữ văn, Tiếng Anh, Toán, Khoa học tự nhiên, Lịch sử – Địa lí, Giáo dục công dân, Tin học và Công nghệ, mỗi môn chia theo chủ đề. Có bí kíp lý thuyết, dàn ý bài viết và chế độ hồi sinh để làm lại câu sai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1f1c;--pan:#15302b;--pan2:#1c3c35;--ink:#eef4ef;--mut:#a9c2b9;--line:#2c5249;--blue:#4b9bff;--red:#f0505a;--gold:#ffcd57;--sand:#c9b48a;--river:#3ab0c4}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Saira Condensed","Be Vietnam Pro",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,4vw,36px);font-weight:800}
+h3{font-size:22px;font-weight:600}
+p{margin:.4em 0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding-block:clamp(22px,4vw,48px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:12px max(4vw,16px);background:#091614;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font:800 22px "Saira Condensed",sans-serif;letter-spacing:.02em}
+.brand b{color:var(--gold)}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+nav.tabs button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px}
+nav.tabs button[aria-current=true]{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+[hidden]{display:none!important}
+.view{display:none}.view.on{display:block}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.map{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 20px 50px #0008}
+.map .lane{cursor:pointer}
+.map .lane:hover path.hit,.map .lane:focus path.hit{stroke-opacity:.35}
+.map text{font-family:"Saira Condensed",sans-serif;font-weight:800;pointer-events:none}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:18px}
+.player{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--pan2);border-radius:12px;padding:10px 12px}
+.stat .big{font-size:28px;font-weight:800}
+.stat small{color:var(--mut);font-size:13px}
+.xpbar{height:10px;background:#0a1715;border-radius:99px;overflow:hidden;margin-top:8px}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffe9a8)}
+.heroes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.heroes button{background:var(--pan2);border:2px solid transparent;border-radius:12px;padding:6px 4px;font-size:13px;line-height:1.2}
+.heroes button[aria-pressed=true]{border-color:var(--gold)}
+.heroes svg{width:100%;max-width:64px;height:auto;display:block;margin:0 auto 4px}
+label.nm{display:block;margin-top:12px;color:var(--mut);font-size:14px}
+input.txt{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0a1715;color:var(--ink);min-height:44px}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.subj .hd{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center}
+.subj .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 20px "Saira Condensed",sans-serif;color:#0a1715}
+.subj h3{font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:var(--pan2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.chips button:hover{border-color:var(--gold)}
+.chips small{color:var(--mut);margin-left:4px}
+.subj .btn{padding:10px 14px;min-height:44px;font-size:15px}
+.lanebtn{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:86px}
+.lanebtn:hover{background:var(--pan2)}
+.lanebtn .ic{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:800 22px "Saira Condensed",sans-serif}
+.lanebtn b{display:block;font-size:17px}
+.lanebtn span{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:#0a1715;color:var(--mut);margin-top:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{background:var(--gold);color:#1a1405;border:0;border-radius:12px;padding:12px 20px;font-weight:700;min-height:48px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.red{background:var(--red);color:#fff}
+/* match */
+.arena{background:radial-gradient(ellipse at 50% 0%,#1f4a40 0%,var(--bg) 70%)}
+.hud{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}
+.side{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}
+.side.r{grid-template-columns:minmax(0,1fr) 64px;text-align:right}
+.side svg{width:64px;height:64px}
+.hp{height:16px;background:#0a1715;border-radius:6px;overflow:hidden;border:1px solid #000}
+.hp i{display:block;height:100%;transition:width .4s}
+.hp.b i{background:linear-gradient(#7fc0ff,var(--blue))}
+.hp.r i{background:linear-gradient(#ff8b92,var(--red));margin-left:auto}
+.vs{font:800 28px "Saira Condensed",sans-serif;color:var(--gold);text-align:center}
+.vs small{display:block;font-size:14px;color:var(--mut);font-weight:600}
+.qbox{max-width:860px;margin:24px auto 0;background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px)}
+.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px;flex-wrap:wrap}
+.qtext{font-size:clamp(18px,2.4vw,21px);font-weight:600;margin:10px 0 16px;white-space:pre-line}
+.quote{display:block;font-style:italic;font-weight:400;color:#d8ebe3;border-left:3px solid var(--gold);padding-left:12px;margin-top:8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.hud{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vs{grid-column:1/-1;order:-1}}
+.opts button{text-align:left;background:var(--pan2);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;font-size:16px}
+.opts button:hover:not(:disabled){border-color:var(--blue)}
+.opts button.ok{border-color:#4fd18b;background:#173f2d}
+.opts button.no{border-color:var(--red);background:#47191d}
+.opts button:disabled{cursor:default}
+.opts button b{color:var(--gold);margin-right:6px}
+.typed{display:flex;gap:10px;flex-wrap:wrap}.typed input{flex:1 1 220px}
+.expl{margin-top:16px;padding:14px;border-radius:12px;background:#0a1715;display:none}
+.expl.on{display:block}
+.expl strong.ok{color:#5fe39b}.expl strong.no{color:#ff7b83}
+.banner{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.7);opacity:0;pointer-events:none;font:800 clamp(34px,7vw,64px) "Saira Condensed",sans-serif;color:var(--gold);text-shadow:0 4px 0 #000,0 0 30px #000;text-align:center;z-index:20;transition:opacity .25s,transform .25s;white-space:nowrap}
+.banner.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.banner small{display:block;font-size:.4em;color:#fff}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}.hp i,.banner{transition:none}}
+/* result */
+.res{text-align:center}
+.res h1{font-size:clamp(48px,10vw,88px)}
+.res .win{color:var(--gold)}.res .lose{color:var(--red)}
+.review{max-width:860px;margin:20px auto 0;text-align:left;display:grid;gap:10px}
+.review .card p{margin:.25em 0}
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.notes .card h3{color:var(--gold);margin-bottom:6px}
+.notes ul{margin:.3em 0;padding-left:1.2em}
+.notes li{margin:.2em 0}
+.sub{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.sub button{background:var(--pan);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px}
+.sub button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#06121f;font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--pan2)}
+.essay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;align-items:start}
+@media(max-width:820px){.essay{grid-template-columns:minmax(0,1fr)}}
+.essay .de{font-weight:600;font-size:17px}
+.essay ol{padding-left:1.2em;margin:.4em 0}
+.paper{background:#f6f1e4;color:#1d1a14;border-radius:16px;padding:clamp(18px,3vw,34px);font-size:17px;line-height:1.75}
+.paper h3{color:#7a3b10;margin-bottom:10px}
+.paper p{text-indent:2em;margin:0 0 .7em}
+.paper .lbl{display:block;text-indent:0;font-size:13px;color:#7a6a50;font-weight:600;margin-top:4px}
+.muted{color:var(--mut);font-size:14px}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Đấu trường <b>Tri Thức</b> · HK1 lớp 7</div>
+  <nav class="tabs" aria-label="Mục">
+    <button data-v="home" aria-current="true">Sảnh chờ</button>
+    <button data-v="notes">Bí kíp</button>
+    <button data-v="write">Nhiệm vụ viết</button>
+  </nav>
+</header>
+
+<main>
+<section id="v-home" class="view on">
+  <div class="band"><div class="wrap hero">
+    <div>
+      <h1>Chọn đường, phá trụ, lên hạng</h1>
+      <p class="muted">Ôn cuối HK1 lớp 7 · Kết nối tri thức · 8 môn. Bấm vào một khu trên bản đồ để đánh cả môn, hoặc chọn từng chủ đề bên dưới.</p>
+      <svg class="map" id="map" viewBox="0 0 400 400" role="img" aria-label="Bản đồ đấu trường ba đường"></svg>
+    </div>
+    <div class="card">
+      <div class="player">
+        <div id="pAvatar"></div>
+        <div>
+          <h3 id="pName">Hana</h3>
+          <div id="pRank" class="big" style="font-size:30px;color:var(--gold)">Tân binh</div>
+          <div class="xpbar"><i id="pXp" style="width:0"></i></div>
+          <small class="muted" id="pNext"></small>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="big" id="sWin">0</div><small>Trận thắng</small></div>
+        <div class="stat"><div class="big" id="sGold">0</div><small>Vàng</small></div>
+        <div class="stat"><div class="big" id="sWrong">0</div><small>Câu cần hồi sinh</small></div>
+      </div>
+      <label class="nm" for="nameIn">Tên tuyển thủ</label>
+      <input class="txt" id="nameIn" maxlength="20" value="Hana">
+      <div class="muted" style="margin-top:12px">Chọn tướng</div>
+      <div class="heroes" id="heroes"></div>
+    </div>
+  </div></div>
+  <div class="band" style="background:#0a1816">
+    <div class="wrap">
+      <h2 style="margin-bottom:14px">Chọn môn và chủ đề</h2>
+      <div class="lanes" id="lanes"></div>
+      <p class="muted" style="margin-top:14px">Mỗi trận 10 câu (Rồng thần 15 câu). Ngữ văn và Tiếng Anh soạn theo đề cương của trường; các môn còn lại soạn theo kiến thức trọng tâm SGK Kết nối tri thức, sẽ chỉnh lại khi có đề cương. Đúng thì gây sát thương lên trụ địch, sai thì mất máu và xem lời giải. Câu sai được lưu lại để chơi chế độ Hồi sinh. Tiến độ lưu trên trình duyệt của máy đang dùng.</p>
+    </div>
+  </div>
+</section>
+
+<section id="v-match" class="view arena">
+  <div class="band"><div class="wrap">
+    <div class="hud">
+      <div class="side"><div id="mMe"></div><div><b id="mMeName">Hana</b><div class="hp b"><i id="hpMe" style="width:100%"></i></div><small class="muted" id="hpMeT">100 máu</small></div></div>
+      <div class="vs" id="mLane">VS<small></small></div>
+      <div class="side r"><div><b>Trụ địch</b><div class="hp r"><i id="hpT" style="width:100%"></i></div><small class="muted" id="hpTT">100%</small></div><div id="mTower"></div></div>
+    </div>
+    <div class="qbox" id="qbox">
+      <div class="qmeta"><span id="qNum"></span><span id="qStreak"></span></div>
+      <div class="qtext" id="qText"></div>
+      <div id="qAns"></div>
+      <div class="expl" id="qExpl"></div>
+      <div class="row" style="margin-top:16px;justify-content:space-between">
+        <button class="btn ghost" id="quit">Rời trận</button>
+        <button class="btn" id="next" hidden>Tiếp tục</button>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section id="v-result" class="view">
+  <div class="band"><div class="wrap res">
+    <h1 id="rTitle">Chiến thắng</h1>
+    <p id="rSub" class="muted"></p>
+    <div class="stats" style="max-width:560px;margin:16px auto">
+      <div class="stat"><div class="big" id="rOk">0</div><small>Câu đúng</small></div>
+      <div class="stat"><div class="big" id="rXp">+0</div><small>Kinh nghiệm</small></div>
+      <div class="stat"><div class="big" id="rGold">+0</div><small>Vàng</small></div>
+    </div>
+    <div class="row" style="justify-content:center">
+      <button class="btn" id="again">Đánh lại đường này</button>
+      <button class="btn ghost" id="toHome">Về sảnh chờ</button>
+    </div>
+    <div class="review" id="review"></div>
+  </div></div>
+</section>
+
+<section id="v-notes" class="view">
+  <div class="band"><div class="wrap">
+    <h2>Bí kíp trước trận</h2>
+    <div class="sub" id="noteSub"></div>
+    <div class="notes" id="n-van">
+      <div class="card"><h3>Truyện: chi tiết và tính cách</h3>
+        <p><b>Chi tiết</b> là yếu tố nhỏ nhất tạo nên thế giới hình tượng (thiên nhiên, con người, sự kiện...) nhưng giúp tác phẩm sinh động, lôi cuốn.</p>
+        <p><b>Tính cách nhân vật</b> là đặc điểm riêng, khá ổn định, bộc lộ qua hành động, cách ứng xử, cảm xúc, suy nghĩ; qua mối quan hệ và lời kể, suy nghĩ của nhân vật khác.</p></div>
+      <div class="card"><h3>Người kể chuyện</h3>
+        <p>Là nhân vật do tác giả tạo ra để kể lại câu chuyện.</p>
+        <ul><li><b>Ngôi thứ nhất:</b> xưng "tôi", "ta", "chúng tôi" → chân thực, đáng tin, khai thác được nội tâm, cảm xúc.</li>
+        <li><b>Ngôi thứ ba:</b> người kể giấu mình, gọi nhân vật bằng tên → khách quan, nhiều chiều.</li></ul>
+        <p class="muted">Mẹo trả lời: nêu ngôi kể + dấu hiệu (từ xưng hô) + tác dụng.</p></div>
+      <div class="card"><h3>So sánh</h3>
+        <p>Đối chiếu sự vật, hiện tượng này với sự vật, hiện tượng khác có nét tương đồng.</p>
+        <p><b>Cấu trúc:</b> A + từ so sánh + B. Từ so sánh: là, tựa, y như, như, chẳng bằng... (có thể lược bỏ).</p>
+        <p><b>Tác dụng:</b> làm nổi bật đặc điểm, tăng sức gợi hình, gợi cảm cho sự diễn đạt.</p></div>
+      <div class="card"><h3>Nhân hóa</h3>
+        <p>Dùng từ ngữ chỉ đặc điểm, hành động, trạng thái, cảm xúc... của con người để miêu tả sự vật, hiện tượng.</p>
+        <p><b>Cấu trúc:</b> A (vật được miêu tả) + x (đặc điểm/hoạt động vốn của người). Cũng gồm cách gọi vật bằng từ gọi người: cô Gió, bác Tai, lão Miệng.</p>
+        <p><b>Tác dụng:</b> làm đối tượng sinh động, gần gũi, có hồn hơn.</p></div>
+      <div class="card"><h3>Văn biểu cảm về người, sự việc</h3>
+        <ul><li><b>Mở bài:</b> giới thiệu người/sự việc, bày tỏ tình cảm, ấn tượng ban đầu.</li>
+        <li><b>Thân bài:</b> tình cảm, suy nghĩ về đặc điểm nổi bật. Về người: ngoại hình, tính cách, kỉ niệm. Về sự việc: biểu lộ cảm xúc theo trình tự diễn biến.</li>
+        <li><b>Kết bài:</b> khẳng định lại tình cảm, suy nghĩ; liên hệ bản thân.</li></ul></div>
+      <div class="card"><h3>Cấu trúc đề thi</h3>
+        <p><b>Đọc hiểu (6đ):</b> Câu 1 ngôi kể (1đ) · Câu 2 chi tiết/nhân vật (1đ) · Câu 3 biện pháp tu từ + tác dụng (2đ) · Câu 4 bài học/thông điệp, đoạn 3–5 dòng (2đ).</p>
+        <p><b>Viết (4đ):</b> bài văn biểu cảm về một người em yêu quý hoặc một sự việc để lại ấn tượng.</p></div>
+    </div>
+    <div class="notes" id="n-anh" hidden>
+      <div class="card"><h3>Phát âm đuôi -ed</h3>
+        <ul><li><b>/ɪd/</b> sau t, d: collected, donated, wanted</li>
+        <li><b>/t/</b> sau p, k, s, ʃ, tʃ, f: stopped, looked, washed, booked</li>
+        <li><b>/d/</b> các âm còn lại: amazed, lived, travelled, played</li></ul></div>
+      <div class="card"><h3>Trọng âm hay gặp</h3>
+        <ul><li>Âm 1: <i>teenager, puppet, drawing, portrait, answer, science, gallery, character, instrument</i></li>
+        <li>Âm 2: <i>recycle, guitar, community, activity, develop, complete, arrange, repeat, attention, collection, performance</i></li>
+        <li>Âm 3: <i>volunteer</i></li></ul></div>
+      <div class="card"><h3>Hiện tại đơn</h3>
+        <p>Thói quen, sự thật: <i>always, usually, often, sometimes, rarely, every...</i></p>
+        <ul><li>I/You/We/They + V: <i>Nurses work in hospitals.</i></li>
+        <li>He/She/It + V-s/es: <i>She speaks, he practises, James skips, she has.</i></li>
+        <li>Phủ định/hỏi: do/does + V nguyên mẫu: <i>Does the show begin at 7pm?</i></li></ul></div>
+      <div class="card"><h3>Quá khứ đơn</h3>
+        <p>Dấu hiệu: <i>yesterday, last week, ago, in 1939</i></p>
+        <ul><li>TO BE: I/He/She/It + <b>was</b> · We/You/They + <b>were</b></li>
+        <li>Động từ thường: V2/V-ed · phủ định <b>didn't + V</b> · hỏi <b>Did + S + V?</b></li></ul>
+        <div class="scroll"><table><tr><th>V1</th><th>V2</th><th>V3</th><th>Nghĩa</th></tr>
+        <tr><td>spend</td><td>spent</td><td>spent</td><td>dành (tiền/thời gian)</td></tr>
+        <tr><td>go</td><td>went</td><td>gone</td><td>đi</td></tr>
+        <tr><td>buy</td><td>bought</td><td>bought</td><td>mua</td></tr>
+        <tr><td>sell</td><td>sold</td><td>sold</td><td>bán</td></tr>
+        <tr><td>teach</td><td>taught</td><td>taught</td><td>dạy</td></tr>
+        <tr><td>give</td><td>gave</td><td>given</td><td>cho, tặng</td></tr>
+        <tr><td>sing</td><td>sang</td><td>sung</td><td>hát</td></tr>
+        <tr><td>write</td><td>wrote</td><td>written</td><td>viết</td></tr>
+        <tr><td>win</td><td>won</td><td>won</td><td>thắng</td></tr>
+        <tr><td>become</td><td>became</td><td>become</td><td>trở thành</td></tr>
+        <tr><td>ring</td><td>rang</td><td>rung</td><td>gọi điện</td></tr></table></div></div>
+      <div class="card"><h3>4 cấu trúc viết lại câu</h3>
+        <ul><li><b>Không bằng:</b> S1 + is/are + not + as + adj + as + S2 <br><i>Folk music is not as exciting as country music.</i></li>
+        <li><b>Không nên:</b> S + shouldn't + V <br><i>You shouldn't eat fast food when you are overweight.</i></li>
+        <li><b>Sở thích:</b> Her favourite activity is + V-ing <br><i>Her favourite activity is going swimming.</i></li>
+        <li><b>Mất bao lâu:</b> S + spend(s)/spent + time + V-ing → It takes/took + người + time + <b>to V</b> <br><i>It takes me two hours to do my homework.</i></li></ul></div>
+      <div class="card"><h3>Từ vựng và cụm từ</h3>
+        <ul><li>sugar (đường) là danh từ không đếm được: <i>a lot of / much sugar</i>. Không đếm được: water, milk, tea, air, rice, bread, meat, furniture, money, traffic, weather, advice, information, knowledge.</li>
+        <li><b>some / a lot of / lots of</b> + danh từ đếm được số nhiều và không đếm được.</li>
+        <li>volunteer (n) tình nguyện viên, (v) làm tình nguyện · make models · put on weight (tăng cân) · help elderly people · mineral water · spring rolls (chả giò) · homeless · donation · water puppetry · beat eggs · sunburn · facilities · gifted</li></ul></div>
+      <div class="card"><h3>Đáp lời giao tiếp</h3>
+        <ul><li>Would you like to...? → <i>Great! I can't wait.</i></li>
+        <li>We planted lots of trees. → <i>Sounds like great work!</i></li>
+        <li>Do you mind if I...? → <i>No problem.</i></li>
+        <li>Can you remind me...? → <i>Sure, I won't forget.</i></li>
+        <li>I failed the test. → <i>That's a pity.</i></li>
+        <li>Rủ rê: <i>Let's / Why don't we + V</i> · <i>What about / How about + V-ing</i></li></ul></div>
+    </div>
+    <div class="notes" id="n-toan" hidden>
+      <div class="card"><h3>Số hữu tỉ</h3>
+        <ul><li>Số viết được dạng a/b (a, b nguyên, b ≠ 0). Tập hợp: ℚ.</li>
+        <li>Cộng, trừ: quy đồng mẫu. Nhân: tử × tử, mẫu × mẫu. Chia: nhân với số nghịch đảo.</li>
+        <li>Lũy thừa: xᵐ·xⁿ = xᵐ⁺ⁿ · xᵐ:xⁿ = xᵐ⁻ⁿ · (xᵐ)ⁿ = xᵐ·ⁿ · x⁰ = 1</li>
+        <li>Thứ tự: ( ) → [ ] → { }; lũy thừa → nhân chia → cộng trừ.</li>
+        <li>Chuyển vế: đổi dấu số hạng.</li></ul></div>
+      <div class="card"><h3>Số thực</h3>
+        <ul><li>Số vô tỉ: thập phân vô hạn không tuần hoàn (√2, π). Kí hiệu I.</li>
+        <li>Số thực ℝ gồm số hữu tỉ và số vô tỉ.</li>
+        <li>√a: số không âm có bình phương bằng a (√49 = 7).</li>
+        <li>|x| = x nếu x ≥ 0; |x| = −x nếu x &lt; 0. |x| luôn ≥ 0.</li>
+        <li>Làm tròn: chữ số bỏ đi đầu tiên ≥ 5 thì cộng 1 vào chữ số giữ lại.</li></ul></div>
+      <div class="card"><h3>Góc và đường thẳng song song</h3>
+        <ul><li>Kề bù: tổng 180°. Đối đỉnh: bằng nhau.</li>
+        <li>Tia phân giác chia góc thành hai góc bằng nhau.</li>
+        <li>a // b khi có cặp góc so le trong (hoặc đồng vị) bằng nhau.</li>
+        <li>a // b thì: so le trong bằng nhau, đồng vị bằng nhau, trong cùng phía bù nhau.</li>
+        <li>Tiên đề Euclid: qua điểm ngoài đường thẳng chỉ có một đường song song.</li>
+        <li>a ⊥ c, b ⊥ c ⇒ a // b · a // b, c ⊥ a ⇒ c ⊥ b</li></ul></div>
+      <div class="card"><h3>Tam giác</h3>
+        <ul><li>Tổng ba góc = 180°. Tam giác vuông: hai góc nhọn phụ nhau.</li>
+        <li>Bằng nhau: c.c.c · c.g.c (góc xen giữa) · g.c.g (cạnh kề hai góc).</li>
+        <li>Tam giác vuông: thêm cạnh huyền – góc nhọn, cạnh huyền – cạnh góc vuông.</li>
+        <li>Tam giác cân: hai cạnh bên bằng nhau, hai góc đáy bằng nhau. Tam giác đều: mỗi góc 60°.</li>
+        <li>Trung trực: vuông góc tại trung điểm; điểm trên đó cách đều hai đầu mút.</li></ul></div>
+      <div class="card"><h3>Dữ liệu và biểu đồ</h3>
+        <ul><li>Dữ liệu định tính (chữ) và định lượng (số).</li>
+        <li>Biểu đồ hình quạt tròn: tỉ lệ % so với tổng thể; tổng 100% = 360°, 1% = 3,6°.</li>
+        <li>Biểu đồ đoạn thẳng: sự thay đổi theo thời gian.</li></ul></div>
+    </div>
+    <div class="notes" id="n-khtn" hidden>
+      <div class="card"><h3>Nguyên tử</h3>
+        <ul><li>Hạt nhân: proton (+) và neutron (không mang điện). Vỏ: electron (−).</li>
+        <li>Số p = số e. Khối lượng tập trung ở hạt nhân. Đơn vị: amu.</li>
+        <li>Lớp 1 tối đa 2e, lớp 2 tối đa 8e.</li></ul></div>
+      <div class="card"><h3>Nguyên tố, bảng tuần hoàn</h3>
+        <ul><li>Nguyên tố: nguyên tử cùng số proton. Kí hiệu: chữ đầu viết hoa (H, O, C, Na, Fe, Ca, Cl).</li>
+        <li>Xếp theo chiều tăng điện tích hạt nhân. 7 chu kì, 18 cột.</li>
+        <li>Chu kì = số lớp e. Nhóm A = số e lớp ngoài cùng.</li>
+        <li>IA kim loại kiềm, VIIA halogen (phi kim mạnh), VIIIA khí hiếm.</li></ul></div>
+      <div class="card"><h3>Phân tử, liên kết, hóa trị</h3>
+        <ul><li>Đơn chất: một nguyên tố (O₂, Fe). Hợp chất: từ hai nguyên tố trở lên (H₂O, CO₂).</li>
+        <li>Khối lượng phân tử = tổng khối lượng các nguyên tử (H₂O = 18 amu).</li>
+        <li>Liên kết ion (NaCl), liên kết cộng hóa trị (H₂O, O₂).</li>
+        <li>Quy tắc hóa trị AₓBᵧ: a·x = b·y. H hóa trị I, O hóa trị II.</li></ul></div>
+      <div class="card"><h3>Tốc độ</h3>
+        <ul><li>v = s : t · s = v·t · t = s : v</li>
+        <li>1 m/s = 3,6 km/h (km/h → m/s chia 3,6).</li>
+        <li>Đồ thị s–t: đoạn nghiêng = chuyển động; đoạn nằm ngang = đứng yên; càng dốc càng nhanh.</li>
+        <li>Đo nhanh: đồng hồ hiện số + cổng quang điện. Giữ khoảng cách và tốc độ an toàn.</li></ul></div>
+      <div class="card"><h3>Âm thanh</h3>
+        <ul><li>Nguồn âm dao động. Âm truyền qua rắn &gt; lỏng &gt; khí, không qua chân không.</li>
+        <li>Tần số (Hz) = số dao động / giây. Tai người nghe 20–20 000 Hz.</li>
+        <li>Tần số lớn → âm cao. Biên độ lớn → âm to.</li>
+        <li>Vật cứng nhẵn phản xạ âm tốt; vật mềm xốp hấp thụ âm. Chống ồn: cây xanh, tường cách âm.</li></ul></div>
+      <p class="muted">Mỗi trường có thể dạy KHTN theo thứ tự khác; nếu đề cương của bé có phần Sinh học, gửi lên để bổ sung.</p>
+    </div>
+    <div class="notes" id="n-sudia" hidden>
+      <div class="card"><h3>Tây Âu thời trung đại</h3>
+        <ul><li>476: Tây La Mã sụp đổ. Lãnh địa tự cấp tự túc; lãnh chúa và nông nô.</li>
+        <li>Thế kỉ XI: thành thị xuất hiện (thợ thủ công, thương nhân).</li>
+        <li>Phát kiến địa lí: Cô-lôm-bô 1492 (châu Mỹ), Va-xcô đơ Ga-ma 1498 (Ấn Độ), Ma-gien-lăng 1519–1522 (vòng quanh thế giới).</li>
+        <li>Phục hưng bắt đầu ở I-ta-li-a: Lê-ô-na đơ Vin-xi, Sếch-xpia, Cô-péc-ních.</li>
+        <li>1517: Lu-thơ mở đầu Cải cách tôn giáo ở Đức → đạo Tin Lành.</li></ul></div>
+      <div class="card"><h3>Trung Quốc, Ấn Độ</h3>
+        <ul><li>Đường (618–907) thịnh vượng · Minh (1368–1644) · Thanh (1644–1911) cuối cùng.</li>
+        <li>4 phát minh: la bàn, giấy, thuốc súng, kĩ thuật in. Thơ Đường: Lý Bạch, Đỗ Phủ.</li>
+        <li>Tứ đại danh tác: Tam quốc diễn nghĩa, Thủy hử, Tây du kí, Hồng lâu mộng.</li>
+        <li>Ấn Độ: Gúp-ta → Hồi giáo Đê-li → Mô-gôn (lăng Ta-giơ Ma-han). Quê hương Phật giáo, Hin-đu giáo.</li></ul></div>
+      <div class="card"><h3>Đông Nam Á, Lào, Campuchia</h3>
+        <ul><li>Các vương quốc phát triển: Đại Việt, Ăng-co, Pa-gan, Su-khô-thai, Ma-gia-pa-hit, Lan Xang.</li>
+        <li>Campuchia: thời Ăng-co (802–1432) thịnh đạt nhất; Ăng-co Vát.</li>
+        <li>Lào: 1353 Pha Ngừm lập nước Lan Xang; Thạt Luổng.</li>
+        <li>In-đô-nê-xi-a: đền Bô-rô-bu-đua.</li></ul></div>
+      <div class="card"><h3>Châu Âu</h3>
+        <ul><li>Ranh giới với châu Á: dãy U-ran. Giáp Bắc Băng Dương, Đại Tây Dương, Địa Trung Hải.</li>
+        <li>Đồng bằng chiếm khoảng 2/3. Chủ yếu khí hậu ôn đới. Sông dài nhất: Von-ga.</li>
+        <li>Dân số già, khoảng 3/4 dân sống ở đô thị.</li>
+        <li>EU: trung tâm kinh tế lớn, đồng Ơ-rô.</li></ul></div>
+      <div class="card"><h3>Châu Á</h3>
+        <ul><li>Rộng nhất thế giới; giáp Bắc Băng Dương, Thái Bình Dương, Ấn Độ Dương.</li>
+        <li>Núi, sơn nguyên chiếm khoảng 3/4; Hi-ma-lay-a, đỉnh Ê-vơ-rét 8 848 m.</li>
+        <li>Khí hậu gió mùa (Đông, Đông Nam, Nam Á) và lục địa.</li>
+        <li>Đông dân nhất (hơn 4,6 tỉ năm 2020). Nơi ra đời Phật giáo, Ấn Độ giáo, Ki-tô giáo, Hồi giáo.</li>
+        <li>6 khu vực: Bắc, Trung, Tây, Nam, Đông, Đông Nam Á.</li></ul></div>
+    </div>
+    <div class="notes" id="n-gdcd" hidden>
+      <div class="card"><h3>Tự hào truyền thống quê hương</h3><p>Tìm hiểu, trân trọng, giữ gìn và phát huy truyền thống tốt đẹp (yêu nước, hiếu học, cần cù, lễ hội, nghề truyền thống). Phê phán hành vi chê bai, làm tổn hại truyền thống.</p></div>
+      <div class="card"><h3>Quan tâm, cảm thông, chia sẻ</h3><p>Để ý, thấu hiểu và giúp đỡ người khác bằng việc làm cụ thể. Giúp mọi người gắn kết, được yêu quý.</p></div>
+      <div class="card"><h3>Học tập tự giác, tích cực</h3><p>Tự giác: chủ động học, không cần nhắc. Tích cực: cố gắng, tìm tòi, sáng tạo, vượt khó. Lập kế hoạch học tập hợp lí.</p></div>
+      <div class="card"><h3>Giữ chữ tín</h3><p>Coi trọng, giữ gìn niềm tin của mọi người đối với mình: giữ lời hứa, lời nói đi đôi với việc làm, đúng hẹn. Được mọi người tin tưởng, tôn trọng.</p></div>
+      <div class="card"><h3>Bảo tồn di sản văn hóa</h3><p>Di sản có giá trị lịch sử, văn hóa, khoa học, truyền qua nhiều thế hệ. Gồm vật thể (di tích, cổ vật) và phi vật thể (lễ hội, âm nhạc, tri thức dân gian). Không phá hoại, chiếm đoạt, mua bán trái phép.</p></div>
+      <div class="card"><h3>Ứng phó tâm lí căng thẳng</h3><p>Căng thẳng: áp lực tinh thần, thể chất (mệt mỏi, khó ngủ, chán ăn). Ứng phó: vận động, nghỉ ngơi, chia sẻ với người tin cậy, suy nghĩ tích cực.</p></div>
+    </div>
+    <div class="notes" id="n-tin" hidden>
+      <div class="card"><h3>Máy tính và cộng đồng</h3>
+        <ul><li>Thiết bị vào: bàn phím, chuột, micro, máy quét. Thiết bị ra: màn hình, máy in, loa.</li>
+        <li>Hệ điều hành quản lí máy (Windows, Android). Phần mềm ứng dụng làm việc cụ thể (Word, Paint).</li>
+        <li>Phần mở rộng cho biết loại tệp: .docx, .jpg, .mp3, .exe.</li>
+        <li>Bảo vệ dữ liệu: sao lưu, mật khẩu, diệt virus, không cài phần mềm lạ.</li></ul></div>
+      <div class="card"><h3>Mạng xã hội, ứng xử trên mạng</h3>
+        <ul><li>Kênh trao đổi: mạng xã hội, email, diễn đàn, nhắn tin, gọi video.</li>
+        <li>Lịch sự, tôn trọng; không chia sẻ tin chưa kiểm chứng; giữ bí mật thông tin cá nhân.</li>
+        <li>Bị bắt nạt hoặc người lạ làm quen: giữ bằng chứng, báo người lớn.</li></ul></div>
+      <div class="card"><h3>Thuật toán tìm kiếm, sắp xếp</h3>
+        <ul><li>Tuần tự: kiểm tra lần lượt từ đầu.</li>
+        <li>Nhị phân: danh sách đã sắp xếp, so với phần tử giữa, bỏ một nửa.</li>
+        <li>Nổi bọt: đổi chỗ hai phần tử liền kề sai thứ tự, lặp lại.</li></ul></div>
+    </div>
+    <div class="notes" id="n-cn" hidden>
+      <div class="card"><h3>Trồng trọt</h3>
+        <ul><li>Vai trò: lương thực, thực phẩm, nguyên liệu, thức ăn chăn nuôi, xuất khẩu.</li>
+        <li>Làm đất: cày, bừa, lên luống, bón lót → đất tơi xốp, ít cỏ dại.</li>
+        <li>Chăm sóc: tỉa, dặm, làm cỏ, vun xới, tưới tiêu, bón thúc.</li>
+        <li>Sâu bệnh: phòng là chính, trừ sớm, kịp thời. Thu hoạch đúng độ chín, nhanh gọn, cẩn thận.</li>
+        <li>Nhân giống vô tính: giâm cành, chiết cành, ghép.</li></ul></div>
+      <div class="card"><h3>Rừng</h3>
+        <ul><li>Vai trò: bảo vệ đất, nước, điều hòa khí hậu, đa dạng sinh học, lâm sản.</li>
+        <li>3 loại: phòng hộ (chắn gió cát, chống lũ), đặc dụng (vườn quốc gia), sản xuất.</li>
+        <li>Trồng bằng cây con có bầu hoặc rễ trần; chăm sóc; phòng cháy, chống chặt phá.</li></ul></div>
+    </div>
+  </div></div>
+</section>
+
+<section id="v-write" class="view">
+  <div class="band"><div class="wrap">
+    <h2>Nhiệm vụ viết (4 điểm)</h2>
+    <p class="muted">Bài gợi ý cho 4 đề trong đề cương. Đọc để học cách triển khai ý và dùng biện pháp tu từ, rồi viết bằng kỉ niệm, cảm xúc thật của em, không chép nguyên văn.</p>
+    <div class="sub" id="esTabs"></div>
+    <div class="essay" id="essay"></div>
+  </div></div>
+</section>
+</main>
+
+<div class="banner" id="banner"></div>
+
+<footer class="band"><div class="wrap">Ngữ văn và Tiếng Anh soạn từ đề cương của trường (đề cương Ngữ văn 7, Practice 1–4); đáp án được kiểm lại, có chỗ khác với bài làm trên giấy. Toán, KHTN, Lịch sử – Địa lí, GDCD, Tin học, Công nghệ soạn theo kiến thức trọng tâm HK1 sách Kết nối tri thức.</div></footer>
+
+<script>
+{
+// ---------- data ----------
+const SUBJ=[
+ {k:'van',n:'Ngữ văn',c:'#4b9bff',s:'V',src:'Theo đề cương của trường',tp:[['top','Kiến thức, tu từ, biểu cảm'],['mid','Đọc hiểu 4 văn bản']]},
+ {k:'anh',n:'Tiếng Anh',c:'#f0505a',s:'A',src:'Theo đề cương của trường',tp:[['jg','Phát âm, từ vựng, biển báo'],['bot','Ngữ pháp, giao tiếp']]},
+ {k:'toan',n:'Toán',c:'#ffcd57',s:'T',src:'Theo SGK Kết nối tri thức',tp:[['t1','Số hữu tỉ'],['t2','Số thực'],['t3','Góc, đường thẳng song song'],['t4','Tam giác bằng nhau'],['t5','Dữ liệu, biểu đồ']]},
+ {k:'khtn',n:'Khoa học tự nhiên',c:'#5fbf6a',s:'K',src:'Theo SGK Kết nối tri thức',tp:[['k1','Nguyên tử, nguyên tố'],['k2','Bảng tuần hoàn'],['k3','Phân tử, hóa trị'],['k4','Tốc độ'],['k5','Âm thanh']]},
+ {k:'sudia',n:'Lịch sử – Địa lí',c:'#e8945a',s:'S',src:'Theo SGK Kết nối tri thức',tp:[['s1','Tây Âu, phát kiến địa lí'],['s2','Trung Quốc, Ấn Độ, Đông Nam Á'],['d1','Châu Âu'],['d2','Châu Á']]},
+ {k:'gdcd',n:'GDCD',c:'#ff8fb1',s:'G',src:'Theo SGK Kết nối tri thức',tp:[['g1','6 bài học kì 1']]},
+ {k:'tin',n:'Tin học',c:'#3ab0c4',s:'I',src:'Theo SGK Kết nối tri thức',tp:[['i1','Thiết bị, phần mềm, dữ liệu'],['i2','Mạng xã hội, ứng xử'],['i3','Tìm kiếm, sắp xếp']]},
+ {k:'cn',n:'Công nghệ',c:'#b4d36b',s:'C',src:'Theo SGK Kết nối tri thức',tp:[['c1','Trồng trọt'],['c2','Rừng']]}
+];
+const TOPIC={};SUBJ.forEach(x=>x.tp.forEach(t=>TOPIC[t[0]]={s:x,n:t[1]}));
+const BB='Bà bán bỏng cổng trường tôi',BT='Bàn tay yêu thương',BC='Bánh chưng gấc',BO='Bố tôi';
+// q:question, o:options (first is correct), e:explanation; t: typed answers
+const Q={
+top:[
+ {q:'Yếu tố nhỏ nhất tạo nên thế giới hình tượng (thiên nhiên, con người, sự kiện...) trong tác phẩm gọi là gì?',o:['Chi tiết','Cốt truyện','Nhân vật','Chủ đề'],e:'Chi tiết nhỏ nhất nhưng giúp tác phẩm sinh động, lôi cuốn.'},
+ {q:'Tính cách nhân vật KHÔNG được thể hiện qua yếu tố nào?',o:['Số trang của truyện','Hành động, cách ứng xử','Cảm xúc, suy nghĩ','Lời kể, suy nghĩ của nhân vật khác'],e:'Tính cách bộc lộ qua hành động, ứng xử, cảm xúc, suy nghĩ, mối quan hệ và lời của nhân vật khác.'},
+ {q:'Người kể chuyện ngôi thứ nhất thường xưng là gì?',o:['"tôi", "ta", "chúng tôi"','Gọi tên nhân vật','"nó", "hắn"','Không xưng hô'],e:'Ngôi thứ nhất: người kể xưng "tôi", "ta", "chúng tôi".'},
+ {q:'Tác dụng của ngôi kể thứ nhất là gì?',o:['Câu chuyện chân thực, đáng tin, khai thác được nội tâm, cảm xúc','Câu chuyện khách quan, nhiều chiều','Làm câu văn ngắn hơn','Giúp người đọc biết hết mọi nhân vật'],e:'Ngôi thứ nhất: chân thực, đáng tin, khai thác nội tâm. Ngôi thứ ba mới là khách quan, nhiều chiều.'},
+ {q:'Ngôi kể thứ ba có đặc điểm gì?',o:['Người kể giấu mình, câu chuyện khách quan, nhiều chiều','Người kể xưng "tôi"','Người kể là nhân vật chính','Chỉ dùng trong thơ'],e:'Ngôi thứ ba: người kể ẩn mình, gọi tên nhân vật.'},
+ {q:'Cấu trúc của phép so sánh là gì?',o:['A + từ so sánh + B','A + x (đặc điểm của người)','Chỉ có A','B + A + B'],e:'So sánh: A (đối tượng được so sánh) + từ so sánh + B (đối tượng dùng để so sánh).'},
+ {q:'Từ nào KHÔNG phải là từ so sánh?',o:['nhưng','như','tựa','chẳng bằng'],e:'Từ so sánh: là, tựa, y như, như, chẳng bằng... "nhưng" là quan hệ từ chỉ đối lập.'},
+ {q:'Tác dụng của phép so sánh là gì?',o:['Làm nổi bật đặc điểm, tăng sức gợi hình, gợi cảm','Làm sự vật có hồn như con người','Rút gọn câu văn','Thay đổi ngôi kể'],e:'Làm sự vật có hồn là tác dụng của nhân hóa.'},
+ {q:'Nhân hóa là gì?',o:['Dùng từ chỉ đặc điểm, hành động, cảm xúc của con người để miêu tả sự vật','Đối chiếu hai sự vật có nét giống nhau','Lặp lại một từ nhiều lần','Nói quá sự thật'],e:'Nhân hóa: gán đặc điểm, hoạt động của người cho vật.'},
+ {q:'Tác dụng của nhân hóa là gì?',o:['Giúp đối tượng sinh động, gần gũi, có hồn hơn','Làm nổi bật sự khác nhau','Giúp câu chuyện khách quan','Tạo vần cho câu'],e:'Nhân hóa làm sự vật gần gũi, có hồn.'},
+ {q:'Câu nào dùng phép nhân hóa?',o:['Ông mặt trời thức dậy sau rặng tre.','Trẻ em như búp trên cành.','Quả bóng to như quả dưa.','Em học bài rất chăm.'],e:'"Ông" (gọi người) và "thức dậy" (hoạt động của người) dùng cho mặt trời.'},
+ {q:'Câu nào dùng phép so sánh?',o:['Trẻ em như búp trên cành.','Chị gió hát ru cả rừng cây.','Bác Tai nghe thấy hết.','Cây bàng đứng im lặng.'],e:'A (trẻ em) + như + B (búp trên cành).'},
+ {q:'"Mẹ là ngọn lửa ấm của cả nhà." Câu này dùng biện pháp gì?',o:['So sánh (từ so sánh "là")','Nhân hóa','Không có biện pháp','Liệt kê'],e:'Đề cương liệt kê "là" là một từ so sánh: mẹ (A) là ngọn lửa ấm (B).'},
+ {q:'Trong nhân hóa A + x, "x" là gì?',o:['Đặc điểm, trạng thái, cảm xúc, hoạt động vốn chỉ có ở con người','Từ so sánh','Sự vật dùng để so sánh','Tên tác giả'],e:'A là vật được miêu tả, x là đặc điểm vốn của con người.'},
+ {q:'Phần mở bài của bài văn biểu cảm cần làm gì?',o:['Giới thiệu người/sự việc và bày tỏ tình cảm, ấn tượng ban đầu','Kể toàn bộ kỉ niệm','Khẳng định lại tình cảm','Liệt kê các nhân vật'],e:'Mở bài: giới thiệu + tình cảm, ấn tượng ban đầu.'},
+ {q:'Khi biểu cảm về một sự việc, thân bài nên trình bày cảm xúc theo cách nào?',o:['Theo trình tự diễn tiến của sự việc','Theo thứ tự bảng chữ cái','Chỉ tả ngoại hình','Chỉ nêu kết quả'],e:'Biểu cảm về sự việc: biểu lộ cảm xúc theo trình tự diễn tiến.'},
+ {q:'Kết bài của bài văn biểu cảm cần làm gì?',o:['Khẳng định lại tình cảm, suy nghĩ về người hoặc sự việc','Giới thiệu người được nói tới','Kể thêm kỉ niệm mới','Tả ngoại hình'],e:'Kết bài: khẳng định tình cảm, có thể liên hệ bản thân.'},
+ {q:'Trong bài biểu cảm về người, nội dung nào nằm ở thân bài?',o:['Đặc điểm, tính cách, kỉ niệm với người đó','Lời chào người đọc','Tên trường của em','Khẳng định tình cảm lần cuối'],e:'Thân bài: suy nghĩ về đặc điểm, tính cách, kỉ niệm.'},
+ {q:'Câu 3 của phần đọc hiểu thường hỏi về biện pháp tu từ. Một câu trả lời đủ điểm cần có gì?',o:['Chỉ ra biện pháp, từ ngữ thể hiện, và nêu tác dụng','Chỉ ghi tên biện pháp','Chép lại câu văn','Kể lại truyện'],e:'Câu 2 điểm: gọi tên + chỉ từ ngữ + tác dụng (cho sự vật và cho câu văn).'}
+],
+mid:[
+ {q:'"'+BB+'" được kể theo ngôi thứ mấy?',o:['Ngôi thứ nhất, người kể xưng "tôi"','Ngôi thứ ba','Ngôi thứ hai','Không có người kể'],e:'Dấu hiệu: "Tôi và lũ bạn...", "Tôi chạy lại gần bà".'},
+ {q:'Vì sao hàng bỏng của bà bị ế trong '+BB+'?',o:['Tòng tung tin đồn bà bị ho lao','Bỏng của bà không ngon','Bà bán quá đắt','Trường cấm mua hàng'],e:'Thằng Tòng béo phao tin bà bị ho lao, có thể lây.'},
+ {q:'Nhân vật "tôi" đã làm gì khi thấy bà bán bỏng bị quát mắng ở chợ?',o:['Ấn vội số tiền mẹ đưa mua rau vào tay bà','Bỏ đi không nói gì','Mua bỏng của bà','Mắng lại bà hàng cơm'],e:'"Tôi chạy lại gần bà, ấn vội vào tay bà số tiền mẹ tôi đưa mua rau".'},
+ {q:'Qua hành động giúp bà bán bỏng, nhân vật "tôi" có tính cách thế nào?',o:['Tốt bụng, giàu lòng thương người','Vô tâm','Nóng nảy','Ích kỉ'],e:'Thấy thương bà, sẵn sàng đưa cả tiền mua rau.'},
+ {q:'Cách giúp bà lâu dài mà các bạn cùng đồng ý là gì?',o:['Mời bà bán bỏng lại và cả lớp cùng mua','Góp tiền cho bà một lần','Mời bà về nhà ở','Báo cho thầy hiệu trưởng'],e:'"Bà cứ bán bỏng đi, chúng cháu lại mua cho bà" và rủ cả lớp khác.'},
+ {q:'"Từ ở xa cô Gió đã nghe tiếng và biết hết mọi việc." Biện pháp tu từ là gì?',o:['Nhân hóa: gọi gió là "cô", gió "nghe", "biết"','So sánh','Điệp ngữ','Không có'],e:'Gọi vật bằng từ gọi người và gán hoạt động của người → gió sinh động, gần gũi.'},
+ {q:'Bài học rút ra từ '+BB+' là gì?',o:['Không tung tin đồn sai; biết thương và giúp đỡ người khó khăn đúng cách','Không nên mua quà vặt','Phải nghe lời bạn béo','Nên ăn ô mai thay bỏng'],e:'Tin đồn sai có thể hại người; giúp đỡ cần lâu dài, đúng cách.'},
+ {q:'"'+BT+'" được kể theo ngôi thứ mấy?',o:['Ngôi thứ ba','Ngôi thứ nhất','Ngôi thứ hai','Xen ngôi thứ nhất và thứ hai'],e:'Người kể giấu mình, gọi tên nhân vật: "cô giáo", "Douglas".'},
+ {q:'Trong '+BT+', Douglas đã vẽ gì?',o:['Một bàn tay, đó là bàn tay của cô giáo','Một gói quà','Một ly kem','Bàn tay của bác nông dân'],e:'"Thưa cô, đó là bàn tay của cô ạ!"'},
+ {q:'Vì sao bàn tay cô giáo có ý nghĩa đặc biệt với Douglas?',o:['Cô thường dắt em ra sân, đó là biểu tượng của tình yêu thương','Cô có bàn tay đẹp nhất','Cô là bác sĩ phẫu thuật','Cô hay cho em kẹo'],e:'Douglas khuyết tật, nhà nghèo; bàn tay dắt em là tình yêu thương.'},
+ {q:'"Những chùm quả bé xí xi như nút áo bỗng xuất hiện trên cây." Từ so sánh là từ nào?',o:['như','bỗng','xuất hiện','bé'],e:'A (chùm quả bé xí xi) + như + B (nút áo) → gợi hình ảnh quả nhỏ xinh, đáng yêu.'},
+ {q:'Thông điệp của '+BT+' là gì?',o:['Một cử chỉ yêu thương nhỏ cũng có ý nghĩa lớn với người khác','Phải vẽ thật đẹp','Nên làm bác sĩ','Đừng vẽ tranh lạ'],e:'Hãy trao yêu thương, quan tâm tới những người xung quanh.'},
+ {q:'"'+BC+'" được kể theo ngôi thứ mấy?',o:['Ngôi thứ ba','Ngôi thứ nhất','Ngôi thứ hai','Không xác định'],e:'Người kể gọi các nhân vật: bà nội, bố, mẹ, "anh em bé Trân".'},
+ {q:'Vì sao bà rưng rưng xúc động khi nếm bánh chưng gấc?',o:['Vì bánh được gói bằng tình yêu thương của con cháu dành cho bà','Vì bánh quá cay','Vì bà không thích bánh','Vì bánh mua ngoài chợ'],e:'Cả nhà tự gói món bánh bà thích nhất, ngoài chợ không bán.'},
+ {q:'"Mâm cỗ thoắt biến thành bông hoa nhụy đỏ như son." Biện pháp tu từ là gì?',o:['So sánh, từ so sánh "như"','Nhân hóa','Ẩn dụ','Hoán dụ'],e:'Nhụy đỏ như son → làm nổi bật màu đỏ tươi đẹp của bánh gấc, mâm cỗ ngày Tết.'},
+ {q:'Thông điệp nổi bật của '+BC+' là gì?',o:['Trân trọng tình cảm gia đình, quan tâm tới ông bà','Nên mua bánh ngoài chợ','Gói bánh rất mệt','Không nên thức khuya'],e:'Món quà quý nhất là tình yêu thương con cháu dành cho ông bà.'},
+ {q:'"'+BO+'" được kể theo ngôi thứ mấy?',o:['Ngôi thứ nhất, xưng "tôi"','Ngôi thứ ba','Ngôi thứ hai','Ngôi thứ nhất số nhiều "chúng tôi"'],e:'"Tôi đi học dưới đồng bằng. Còn bố tôi..."'},
+ {q:'Khi nhận thư, người bố làm gì?',o:['Xem từng con chữ, chạm tay vào, ép lên khuôn mặt rồi cất vào tủ','Nhờ người ở bưu điện đọc','Vứt thư đi','Đọc to cho cả bản nghe'],e:'Những hành động đó cho thấy bố rất yêu thương, nhớ con.'},
+ {q:'Câu "Nó là con tôi, nó viết gì tôi đều biết cả" cho thấy điều gì?',o:['Bố không biết chữ nhưng hiểu con bằng tình yêu thương','Bố đọc rất giỏi','Bố không quan tâm thư','Bố giận con'],e:'Bà khen chữ đẹp nhưng "chỉ tiếc không biết nó viết gì".'},
+ {q:'"Lão Miệng, bác Tai, cô Mắt, cậu Chân, cậu Tay lại thân mật sống với nhau." Biện pháp là gì?',o:['Nhân hóa: gọi bộ phận cơ thể bằng từ gọi người','So sánh','Liệt kê thời gian','Không có'],e:'Lão, bác, cô, cậu + "sống thân mật, không ai tị ai" → các bộ phận như con người, sinh động.'}
+],
+jg:[
+ {q:'Chọn từ có phần gạch chân phát âm khác: collect<u>ed</u>, stopp<u>ed</u>, look<u>ed</u>, wash<u>ed</u>',o:['collected','stopped','looked','washed'],e:'collected đọc /ɪd/ (sau t); các từ còn lại /t/.'},
+ {q:'Chọn từ có phần gạch chân phát âm khác: book<u>ed</u>, amaz<u>ed</u>, liv<u>ed</u>, travell<u>ed</u>',o:['booked','amazed','lived','travelled'],e:'booked /t/ (sau k); còn lại /d/.'},
+ {q:'Chọn từ có phần gạch chân phát âm khác: don<u>a</u>te, m<u>a</u>ke, pl<u>a</u>y, pl<u>a</u>nt',o:['plant','donate','make','play'],e:'plant đọc /ɑː/ hoặc /æ/; còn lại /eɪ/.'},
+ {q:'Chọn từ có phần gạch chân phát âm khác: musi<u>c</u>ian, televi<u>s</u>ion, spe<u>c</u>ial, deli<u>c</u>ious',o:['television','musician','special','delicious'],e:'television /ʒ/; còn lại /ʃ/.'},
+ {q:'Chọn từ có phần gạch chân phát âm khác: lei<u>s</u>ure, trea<u>s</u>ure, <u>s</u>ugar, vi<u>s</u>ual',o:['sugar','leisure','treasure','visual'],e:'sugar /ʃ/; còn lại /ʒ/.'},
+ {q:'Chọn từ có phần gạch chân phát âm khác: auth<u>or</u>, furn<u>i</u>ture, fav<u>our</u>ite, gramm<u>ar</u>',o:['furniture','author','favourite','grammar'],e:'furniture /ɜː/; còn lại /ə/.'},
+ {q:'Chọn từ có trọng âm khác: community, activity, volunteer, develop',o:['volunteer','community','activity','develop'],e:'volunteer nhấn âm 3; còn lại âm 2.'},
+ {q:'Chọn từ có trọng âm khác: teenager, mountainous, orphanage, recycle',o:['recycle','teenager','mountainous','orphanage'],e:'recycle nhấn âm 2; còn lại âm 1.'},
+ {q:'Chọn từ có trọng âm khác: puppet, drawing, portrait, guitar',o:['guitar','puppet','drawing','portrait'],e:'guitar nhấn âm 2; còn lại âm 1.'},
+ {q:'Chọn từ có trọng âm khác: performance, instrument, gallery, character',o:['performance','instrument','gallery','character'],e:'performance nhấn âm 2; còn lại âm 1.'},
+ {q:'Chọn từ có trọng âm khác: complete, arrange, answer, repeat',o:['answer','complete','arrange','repeat'],e:'answer nhấn âm 1; còn lại âm 2.'},
+ {q:'Chọn từ có trọng âm khác: attention, collection, science, activity',o:['science','attention','collection','activity'],e:'science nhấn âm 1; còn lại âm 2.'},
+ {q:'They opened a shelter to provide housing for ____ people. (home)',t:['homeless'],e:'homeless (adj): vô gia cư.'},
+ {q:'Even a small ____ can do a lot of good. (donate)',t:['donation'],e:'Sau "a small" cần danh từ: donation.'},
+ {q:'Volunteering makes students feel ____ and more connected to others. (pride)',t:['proud'],e:'feel + tính từ: proud (tự hào).'},
+ {q:'Lan was absent from class because of her ____. (sick)',t:['sickness'],e:'Sau "her" cần danh từ: sickness.'},
+ {q:'Banh Chung is made of ____ rice, pork and green beans. (stick)',t:['sticky'],e:'sticky rice: gạo nếp.'},
+ {q:'We need to ____ a meeting to discuss the new project. (organization)',t:['organize','organise'],e:'Sau "to" cần động từ: organize.'},
+ {q:'Have you ever seen a performance of water ____? (puppet)',t:['puppetry'],e:'water puppetry: múa rối nước.'},
+ {q:'Many teenagers sleep ____ during the weekend by staying up until dawn. (health)',t:['unhealthily'],e:'Bổ nghĩa cho động từ "sleep" cần trạng từ; nghĩa tiêu cực → unhealthily.'},
+ {q:'Biển báo: hình máy ảnh bị gạch chéo. Nghĩa là gì?',o:['Photography is not allowed here.','You should keep your camera safe.','It is easy to damage your camera here.','You need to protect your camera.'],e:'Cấm chụp ảnh.'},
+ {q:'Biển báo: tam giác có dấu chấm than. Nghĩa là gì?',o:['Be careful! There is a hazard.','You must come to a halt.','You need to reduce your speed.','Please keep a safe distance.'],e:'Cảnh báo nguy hiểm.'},
+ {q:'Biển báo: chiếc bẫy thú bị gạch chéo. Nghĩa là gì?',o:['Do not catch or trap animals.','Household animals are prohibited.','Birds are banned from this area.','No camping area.'],e:'Cấm bẫy, bắt động vật.'},
+ {q:'Biển treo cửa: "PLEASE MAKE UP MY ROOM". Nghĩa là gì?',o:['The guest wants the room cleaned and rearranged.','The guest wants makeup products.','The guest wants a blue room.','The room needs a new design.'],e:'"Make up the room" = dọn dẹp phòng.'},
+ {q:'Biển báo: chữ P và hình ô tô. Nghĩa là gì?',o:['You can park your vehicle here.','Vehicle stopping is forbidden.','Area for children\'s games.','This road leads to private property.'],e:'Nơi đỗ xe.'},
+ {q:'Biển báo: vòng tròn đỏ có vạch trắng ngang. Nghĩa là gì?',o:['No entry.','No parking.','No stopping.','No cycling.'],e:'Cấm đi vào.'},
+ {q:'Biển báo: điếu thuốc bị gạch chéo. Nghĩa là gì?',o:['No smoking.','No littering.','No calling.','No drinking.'],e:'Cấm hút thuốc.'},
+ {q:'Biển báo: mũi tên rẽ trái bị gạch chéo. Nghĩa là gì?',o:['No left turn.','Turn right.','No right turn.','Go ahead.'],e:'Cấm rẽ trái.'},
+ {q:'Biển "DANGER: DON\'T USE CELL PHONE WHILE PUMPING GAS" nghĩa là gì?',o:['You mustn\'t make a call when pumping gas.','Using mobile phones is allowed when pumping gas.','Making a call when pumping gas is possible.','Using mobile phones isn\'t dangerous.'],e:'Không được dùng điện thoại khi đổ xăng.'},
+ {q:'Trinh Cong Son was born in 1939 in Dak Lak Province. True or False?',o:['True','False'],e:'"He was born in 1939 in Dak Lak Province."'},
+ {q:'Trinh Cong Son moved to Ha Noi to study when he was young. True or False?',o:['False','True'],e:'Ông vào Sài Gòn học, không phải Hà Nội.'},
+ {q:'All of Trinh Cong Son\'s songs were only about love. True or False?',o:['False','True'],e:'Các bài hát về tình yêu, thân phận con người và thiên nhiên.'},
+ {q:'In the text, "Many" in the last sentence refers to ____.',o:['songs','languages','musicians','composers'],e:'Many (of his songs) have been translated...'},
+ {q:'Which number is important in Vietnamese cuisine?',o:['Five','Three','Four','Six'],e:'Năm vị, năm chất, năm màu.'},
+ {q:'Duck meat is often eaten with ginger because duck meat is ____.',o:['cool','delicious','warm','hot'],e:'"Duck meat is considered cool... served with ginger, which is considered warm."'},
+ {q:'In winter, people eat chicken with sour sauce because chicken is considered ____.',o:['warm','cool','nutritious','good'],e:'"Chicken is a warm food, so it\'s usually eaten in the winter."'},
+ {q:'Which colour is NOT usually included in Vietnamese food?',o:['Blue','Black','Red','Yellow'],e:'Năm màu: trắng, xanh lá, vàng, đỏ, đen.'},
+ {q:'Bài nghe Unit 4: Nick thường chơi nhạc cụ gì?',o:['Piano','Guitar','Violin','Drums'],e:'"I often play the piano in my spare time."'},
+ {q:'Bài nghe Unit 4: Cuối cùng Trang muốn đi đâu?',o:['The music festival at her school','An art gallery','A cinema','A concert hall'],e:'"I\'d prefer to go to the music festival at my school."'},
+ {q:'Bài nghe Unit 5: Bố của Mark gọi canh chua với gì?',o:['Shrimp','Fish','Chicken','Pork'],e:'"With shrimp, please."'},
+ {q:'Bài nghe Unit 5: Một lon nước ép bí đao giá bao nhiêu?',o:['10,000 dong','5,000 dong','20,000 dong','15,000 dong'],e:'"The menu says it\'s 10,000 dong."'},
+ {q:'"Spring rolls" nghĩa là gì?',o:['Chả giò (nem rán)','Bánh cuốn','Mùa xuân','Bánh chưng'],e:'spring rolls: chả giò.'},
+ {q:'"Put on weight quickly" nghĩa là gì?',o:['Tăng cân nhanh','Giảm cân nhanh','Mặc đồ nhanh','Đặt đồ nặng'],e:'put on weight: tăng cân.'},
+ {q:'Danh từ nào KHÔNG đếm được?',o:['furniture','chair','apple','student'],e:'Không đếm được: water, milk, rice, bread, furniture, money, advice, information...'}
+],
+bot:[
+ {q:'Peter: Why didn\'t Henry go to school yesterday? Mary: Because he ____ sick.',o:['was','were','is','are'],e:'yesterday → quá khứ; he → was.'},
+ {q:'What did she bring for everyone? Phong: She ____ us a bag of sweets.',o:['gave','gived','gives','given'],e:'give → gave (bất quy tắc).'},
+ {q:'____ people usually live on the streets, under bridges, or in camps.',o:['Homeless','Lonely','Elderly','Disabled'],e:'Homeless: vô gia cư.'},
+ {q:'Many students often ____ their waste paper for notebooks.',o:['exchange','provide','donate','recycle'],e:'exchange A for B: đổi A lấy B.'},
+ {q:'"Would you like to go to the cinema this weekend?" – "____"',o:['Great! I can\'t wait.','I don\'t care.','OK. You did it!','Sorry! I don\'t like it.'],e:'Nhận lời mời một cách vui vẻ.'},
+ {q:'"We planted lots of green trees around our school." – "____"',o:['Sounds like great work!','You\'re welcome.','Not at all.','My pleasure.'],e:'Khen ngợi việc làm tốt.'},
+ {q:'Luna: Some students say maths is ____ music, but I don\'t think so.',o:['more important than','as important than','important as','more important as'],e:'So sánh hơn: more + adj + than.'},
+ {q:'Benny: ____ meeting at 7:45 outside the theatre? Henry: It\'s a great idea.',o:['What about','Let\'s','Why don\'t we','How about we'],e:'What about / How about + V-ing. "Let\'s" và "Why don\'t we" đi với V nguyên mẫu (meet), không phải meeting.'},
+ {q:'Jenny: The orchestra will perform its final ____ of the season tomorrow.',o:['concert','museum','theatre','festival'],e:'Dàn nhạc biểu diễn buổi hòa nhạc: concert.'},
+ {q:'Water puppetry is a special ____ art form of Viet Nam.',o:['traditional','modern','peaceful','different'],e:'Múa rối nước là nghệ thuật truyền thống.'},
+ {q:'Thomas: Where did the artists perform the show? – Dennis: ____',o:['At the concert hall.','At six o\'clock.','Blackpink.','On last Sunday.'],e:'Where → hỏi địa điểm.'},
+ {q:'Sofia: Which do you prefer, music or painting? – Paul: ____',o:['I prefer music because I enjoy listening to songs.','I usually listen to music with my friends.','Painting is an interesting subject.','I often go to the art club.'],e:'Trả lời đúng câu hỏi "thích cái nào hơn".'},
+ {q:'Beef steak is my favourite ____.',o:['food','drink','recipe','vegetables'],e:'Bít tết là đồ ăn.'},
+ {q:'We spent ____ money.',o:['a lot of','any','lot of','a lot'],e:'a lot of + danh từ.'},
+ {q:'My brother usually ____ outdoor activities to keep fit.',o:['does','do','doing','to do'],e:'usually + hiện tại đơn; he → does.'},
+ {q:'I\'m too tired to cook tonight – let\'s eat ____.',o:['out','in','at','with'],e:'eat out: ăn ngoài.'},
+ {q:'Laura: "We could go to the square and watch the game on a big-screen TV." – Andy: "____"',o:['Yeah, if you like','Thanks a lot','Never mind','Turn left, please'],e:'Đồng ý với đề nghị.'},
+ {q:'"Do you mind if I leave work half an hour early today?" – "____"',o:['No problem.','Yeah, great','Yes, sure','Great, I\'d love'],e:'Do you mind...? → "No problem" = không phiền gì.'},
+ {q:'To make a delicious omelette, you need to ____ the eggs well.',o:['beat','stew','boil','fold'],e:'beat eggs: đánh trứng.'},
+ {q:'She worked in the garden all afternoon without a hat, so she got a bad ____.',o:['sunburn','flu','acne','toothache'],e:'sunburn: cháy nắng.'},
+ {q:'We are in the ____. We are doing scientific tests.',o:['laboratory','garden','classroom','gym'],e:'Phòng thí nghiệm.'},
+ {q:'I like my new school. Its ____ are modern.',o:['facilities','ideas','projectors','projects'],e:'facilities: cơ sở vật chất.'},
+ {q:'I have photographs of my family ____ the wall of my office.',o:['on','at','next to','in'],e:'on the wall.'},
+ {q:'Mai and Nam are ____ students. They are very good at maths.',o:['gifted','well-known','excited','frequent'],e:'gifted: có năng khiếu.'},
+ {q:'Ba: "Can you remind me to bring the project tomorrow?" – Nam: "____"',o:['Sure, I won\'t forget.','You can do it.','I think it\'s easy.','It\'s a good idea.'],e:'Hứa sẽ nhắc.'},
+ {q:'Lan: "I failed the physics midterm test." – Mai: "____"',o:['That\'s a pity.','Cool!','I\'m happy for you.','Why not?'],e:'Chia buồn: That\'s a pity.'},
+ {q:'Hiện tại đơn: Nurses and doctors (work) ____ in hospitals.',t:['work'],e:'Chủ ngữ số nhiều → work.'},
+ {q:'Hiện tại đơn: This schoolbag (belong) ____ to Jim.',t:['belongs'],e:'This schoolbag (số ít) → belongs.'},
+ {q:'Hiện tại đơn: Sometimes, I (get) ____ up before the sun rises.',t:['get'],e:'I → get.'},
+ {q:'Hiện tại đơn: Whenever she is in trouble, she (call) ____ me for help.',t:['calls'],e:'she → calls.'},
+ {q:'Hiện tại đơn: She (speak) ____ four different languages.',t:['speaks'],e:'she → speaks.'},
+ {q:'Hiện tại đơn: My brother always (practise) ____ the guitar after dinner.',t:['practises','practices'],e:'always + he → practises.'},
+ {q:'Hiện tại đơn: James often (skip) ____ breakfast.',t:['skips'],e:'James → skips.'},
+ {q:'Hiện tại đơn: My cousin (have) ____ a driving lesson once a week.',t:['has'],e:'have → has với ngôi thứ ba số ít.'},
+ {q:'Hiện tại đơn: Who (go) ____ to the theater once a month?',t:['goes'],e:'Who làm chủ ngữ → động từ chia số ít: goes.'},
+ {q:'Quá khứ đơn: Mary and her friends (donate) ____ blankets for poor children last week.',t:['donated'],e:'last week → donated.'},
+ {q:'Quá khứ đơn: ____ (you/go) to see the concert yesterday? (ghi 3 từ đầu câu)',t:['did you go'],e:'Câu hỏi: Did + S + V nguyên mẫu.'},
+ {q:'Quá khứ đơn: ____ (they/be) students at our school? (ghi 2 từ)',t:['were they'],e:'TO BE với they → were; câu hỏi đảo were lên trước.'},
+ {q:'Quá khứ đơn: When we arrived at the party, there (not be) ____ many people there.',t:['were not','weren\'t'],e:'many people (số nhiều) → were not.'},
+ {q:'Quá khứ đơn: Last summer, my father (teach) ____ me to drive.',t:['taught'],e:'teach → taught.'},
+ {q:'Quá khứ đơn: She visited the elderly and (sing) ____ for them last month.',t:['sang'],e:'sing → sang.'},
+ {q:'Quá khứ đơn: My friend (ring) ____ me yesterday.',t:['rang'],e:'ring → rang.'},
+ {q:'Quá khứ đơn: I wrote a letter to my friend but he (not write) ____ back.',t:['didn\'t write','did not write'],e:'Phủ định: didn\'t + V nguyên mẫu.'},
+ {q:'Quá khứ đơn: My performance (not be) ____ really good.',t:['wasn\'t','was not'],e:'My performance (số ít) → was not.'},
+ {q:'Quá khứ đơn: English (become) ____ a global language many years ago.',t:['became'],e:'become → became.'},
+ {q:'Quá khứ đơn: My teacher (give) ____ us a difficult test yesterday.',t:['gave'],e:'give → gave.'},
+ {q:'Quá khứ đơn: She (win) ____ an English speaking contest two weeks ago.',t:['won'],e:'win → won.'},
+ {q:'Quá khứ đơn: Jim (spend) ____ the whole day looking after his brother.',t:['spent'],e:'spend → spent.'},
+ {q:'Viết lại: "I think country music is more exciting than traditional folk music." → I think traditional folk music is not ____',o:['as exciting as country music','more exciting than country music','as exciting than country music','so excited as country music'],e:'not as + adj + as.'},
+ {q:'Viết lại: "Classical music is more relaxing than rock music." → Rock music is not ____',o:['as relaxing as classical music','as relaxing as rock music','more relaxing as classical music','relaxing than classical music'],e:'Đổi chỗ hai đối tượng: Rock music is not as relaxing as classical music.'},
+ {q:'Viết lại: "It\'s not good to stay up late before an exam." → ____',o:['You shouldn\'t stay up late before an exam.','You shouldn\'t to stay up late before an exam.','You shouldn\'t staying up late before an exam.','You should stay up late before an exam.'],e:'shouldn\'t + V nguyên mẫu.'},
+ {q:'Viết lại: "She likes going swimming." → ____',o:['Her favourite activity is going swimming.','Her favourite activity is go swimming.','Her favourite activity going swimming.','She favourite activity is swimming go.'],e:'Her favourite activity is + V-ing.'},
+ {q:'Viết lại: "I spend two hours doing my homework." → ____',o:['It takes me two hours to do my homework.','It takes two hours doing my homework.','It takes me two hours doing my homework.','It took me two hours to do my homework.'],e:'It takes + người + thời gian + to V. Giữ thì hiện tại vì câu gốc dùng "spend".'},
+ {q:'Viết lại: "She spends thirty minutes walking to school." → ____',o:['It takes her thirty minutes to walk to school.','It takes she thirty minutes to walk to school.','It takes her thirty minutes walking to school.','It took her thirty minutes to walk to school.'],e:'Sau takes dùng tân ngữ "her" và "to walk".'},
+ {q:'Viết lại: "We spent three days painting the house." → ____',o:['It took us three days to paint the house.','It took we three days to paint the house.','It takes us three days to paint the house.','It took us three days painting the house.'],e:'spent (quá khứ) → took; we → us.'},
+ {q:'Viết lại: "He spent a lot of money buying that car." → ____',o:['It took him a lot of money to buy that car.','It took him a lot of money buying that car.','It takes him a lot of money to buy that car.','It took he a lot of money to buy that car.'],e:'took + him + ... + to buy.'},
+ {q:'Sắp xếp: "people / the party / a lot / at / are / there / of" → There ____',o:['are a lot of people at the party.','are people a lot of at the party.','a lot of are people at the party.','at the party are a lot of people.'],e:'There are + a lot of + N + nơi chốn.'},
+ {q:'Sắp xếp: "to add / to the glass / You need / of sugar / a few teaspoons" → ____',o:['You need to add a few teaspoons of sugar to the glass.','You need to add to the glass a few of sugar teaspoons.','You need a few teaspoons to add of sugar to the glass.','You need to the glass to add a few teaspoons of sugar.'],e:'need to + V + tân ngữ + to the glass.'},
+ {q:'Would you like ____ orange juice after your meal?',o:['some','a','many','an'],e:'some + danh từ không đếm được trong lời mời.'}
+]};
+// appended to Q.jg
+const JG_ADD=[
+ {q:'Chọn từ có phần gạch chân phát âm khác: want<u>ed</u>, need<u>ed</u>, play<u>ed</u>, decid<u>ed</u>',o:['played','wanted','needed','decided'],e:'played /d/; còn lại /ɪd/ (sau t, d).'},
+ {q:'Chọn từ có phần gạch chân phát âm khác: watch<u>ed</u>, cook<u>ed</u>, clean<u>ed</u>, help<u>ed</u>',o:['cleaned','watched','cooked','helped'],e:'cleaned /d/; còn lại /t/.'},
+ {q:'Chọn từ có phần gạch chân phát âm khác: visit<u>ed</u>, invit<u>ed</u>, danc<u>ed</u>, paint<u>ed</u>',o:['danced','visited','invited','painted'],e:'danced /t/ (sau âm /s/); còn lại /ɪd/.'},
+ {q:'Chọn từ có phần gạch chân phát âm khác: join<u>ed</u>, arriv<u>ed</u>, start<u>ed</u>, travell<u>ed</u>',o:['started','joined','arrived','travelled'],e:'started /ɪd/; còn lại /d/.'},
+ {q:'Chọn từ có phần gạch chân phát âm khác: book<u>s</u>, pen<u>s</u>, dog<u>s</u>, day<u>s</u>',o:['books','pens','dogs','days'],e:'books /s/ (sau k); còn lại /z/.'},
+ {q:'Chọn từ có phần gạch chân phát âm khác: watch<u>es</u>, box<u>es</u>, go<u>es</u>, wash<u>es</u>',o:['goes','watches','boxes','washes'],e:'goes /z/; còn lại /ɪz/ (sau ch, x, sh).'},
+ {q:'Chọn từ có trọng âm khác: collect, enjoy, garden, repeat',o:['garden','collect','enjoy','repeat'],e:'garden nhấn âm 1; còn lại âm 2.'},
+ {q:'Chọn từ có trọng âm khác: museum, concert, theatre, festival',o:['museum','concert','theatre','festival'],e:'museum nhấn âm 2 (mu-SE-um); còn lại âm 1.'},
+ {q:'Chọn từ có trọng âm khác: delicious, important, exciting, wonderful',o:['wonderful','delicious','important','exciting'],e:'wonderful nhấn âm 1; còn lại âm 2.'},
+ {q:'Chọn từ có trọng âm khác: volunteer, engineer, afternoon, vegetable',o:['vegetable','volunteer','engineer','afternoon'],e:'vegetable nhấn âm 1; còn lại âm 3.'},
+ {q:'She is a famous ____ . She plays the piano very well. (music)',t:['musician'],e:'Sau "a famous" cần danh từ chỉ người: musician.'},
+ {q:'Eating vegetables keeps you ____ . (health)',t:['healthy'],e:'keep + O + tính từ: healthy.'},
+ {q:'The ____ of the orchestra was wonderful. (perform)',t:['performance'],e:'Sau "The" cần danh từ: performance.'},
+ {q:'He is a talented young ____ . He paints beautiful portraits. (art)',t:['artist'],e:'Người vẽ tranh: artist.'},
+ {q:'Volunteer work is very ____ for the community. (use)',t:['useful'],e:'be + tính từ: useful (có ích).'},
+ {q:'Be ____ when you cross the road. (care)',t:['careful'],e:'Be + tính từ: careful.'},
+ {q:'"Collecting dolls" là sở thích gì?',o:['Sưu tầm búp bê','Làm búp bê','Bán búp bê','Chơi búp bê'],e:'collect: sưu tầm.'},
+ {q:'"Gardening" nghĩa là gì?',o:['Làm vườn','Đi dạo công viên','Cắm hoa','Trồng rừng'],e:'gardening: làm vườn (Unit 1 Hobbies).'},
+ {q:'"Chapped lips" nghĩa là gì?',o:['Môi nứt nẻ','Môi đỏ','Mụn trứng cá','Cháy nắng'],e:'chapped lips: môi nứt nẻ (Unit 2 Healthy living). acne: mụn, sunburn: cháy nắng.'},
+ {q:'"Elderly people" là ai?',o:['Người cao tuổi','Người vô gia cư','Người khuyết tật','Trẻ em'],e:'elderly = old.'},
+ {q:'Việc "donate blood" nghĩa là gì?',o:['Hiến máu','Thử máu','Mua máu','Truyền nước'],e:'donate: quyên góp, hiến tặng.'},
+ {q:'"Ingredients" trong nấu ăn là gì?',o:['Nguyên liệu','Công thức','Dụng cụ','Món tráng miệng'],e:'recipe là công thức; ingredients là nguyên liệu.'},
+ {q:'Để làm bánh kếp (pancake) ta cần "flour". "Flour" là gì?',o:['Bột mì','Hoa','Bơ','Đường'],e:'flour: bột; flower mới là hoa.'},
+ {q:'"Beef noodle soup" là món gì?',o:['Phở bò / bún bò','Cơm rang','Bánh mì kẹp','Lẩu cá'],e:'beef: bò, noodle soup: món nước có bún, phở.'},
+ {q:'"Outdoor activities" là gì?',o:['Hoạt động ngoài trời','Hoạt động trong lớp','Bài tập về nhà','Đồ dùng học tập'],e:'outdoor: ngoài trời; indoor: trong nhà.'},
+ {q:'"Entrance exam" là gì?',o:['Kỳ thi tuyển sinh','Kỳ thi cuối kỳ','Bài kiểm tra 15 phút','Cổng trường'],e:'entrance: lối vào; entrance exam: thi đầu vào (Unit 6).'},
+ {q:'"Orphanage" là gì?',o:['Trại trẻ mồ côi','Bệnh viện','Viện dưỡng lão','Thư viện'],e:'nursing home mới là viện dưỡng lão.'},
+ {q:'"Composer" là ai?',o:['Nhà soạn nhạc','Ca sĩ','Họa sĩ','Diễn viên'],e:'compose: sáng tác nhạc → composer.'},
+ {q:'Từ nào KHÔNG thuộc nhóm nhạc cụ?',o:['portrait','piano','guitar','violin'],e:'portrait: bức chân dung.'},
+ {q:'Danh từ nào ĐẾM ĐƯỢC?',o:['egg','advice','information','bread'],e:'egg đếm được (an egg, two eggs).'}
+];
+// appended to Q.bot
+const BOT_ADD=[
+ {q:'Water ____ at 100°C.',o:['boils','boil','is boiling','boiled'],e:'Sự thật hiển nhiên → hiện tại đơn; water (số ít) → boils.'},
+ {q:'Chọn câu đúng vị trí trạng từ tần suất:',o:['She is never late for school.','She never is late for school.','She is late never for school.','Never she is late for school.'],e:'Trạng từ tần suất đứng SAU to be, TRƯỚC động từ thường.'},
+ {q:'Chọn câu đúng:',o:['My brother often plays football.','My brother plays often football.','My brother often play football.','Often my brother play football.'],e:'often đứng trước động từ thường; he → plays.'},
+ {q:'Hiện tại đơn: Our school (have) ____ a big library.',t:['has'],e:'Our school (số ít) → has.'},
+ {q:'Hiện tại đơn: ____ your sister (like) collecting stamps? (ghi 1 từ đầu câu)',t:['does'],e:'your sister (ngôi 3 số ít) → Does ... like?'},
+ {q:'Hiện tại đơn: My parents (not watch) ____ TV in the morning.',t:['don\'t watch','do not watch'],e:'Chủ ngữ số nhiều → don\'t + V.'},
+ {q:'Hiện tại đơn: He (not like) ____ fast food.',t:['doesn\'t like','does not like'],e:'he → doesn\'t + V nguyên mẫu.'},
+ {q:'My sister enjoys ____ (collect) dolls.',t:['collecting'],e:'enjoy / like / love + V-ing.'},
+ {q:'Động từ bất quy tắc: quá khứ (V2) của "go" là?',t:['went'],e:'go – went – gone.'},
+ {q:'Động từ bất quy tắc: quá khứ (V2) của "buy" là?',t:['bought'],e:'buy – bought – bought.'},
+ {q:'Động từ bất quy tắc: quá khứ (V2) của "sell" là?',t:['sold'],e:'sell – sold – sold.'},
+ {q:'Động từ bất quy tắc: quá khứ (V2) của "eat" là?',t:['ate'],e:'eat – ate – eaten.'},
+ {q:'Động từ bất quy tắc: quá khứ (V2) của "make" là?',t:['made'],e:'make – made – made.'},
+ {q:'Động từ bất quy tắc: quá khứ (V2) của "take" là?',t:['took'],e:'take – took – taken (dùng trong "It took me...").'},
+ {q:'Động từ bất quy tắc: quá khứ (V2) của "see" là?',t:['saw'],e:'see – saw – seen.'},
+ {q:'Động từ bất quy tắc: quá khứ (V2) của "drink" là?',t:['drank'],e:'drink – drank – drunk.'},
+ {q:'Quá khứ đơn: Last week we (not go) ____ to the zoo.',t:['didn\'t go','did not go'],e:'didn\'t + V nguyên mẫu.'},
+ {q:'Quá khứ đơn: There (be) ____ a lot of people at the concert yesterday.',t:['were'],e:'a lot of people (số nhiều) → were.'},
+ {q:'Quá khứ đơn: Did she ____ the film last night?',o:['watch','watched','watches','watching'],e:'Did + S + V nguyên mẫu.'},
+ {q:'Trinh Cong Son ____ in Ho Chi Minh City in 2001.',o:['died','dies','die','was die'],e:'in 2001 → quá khứ đơn: died.'},
+ {q:'This book is not as interesting ____ that one.',o:['as','than','so','like'],e:'not as + adj + as.'},
+ {q:'Maths is ____ than music for me.',o:['more difficult','difficult','most difficult','as difficult'],e:'Tính từ dài: more + adj + than.'},
+ {q:'How ____ sugar do you need for the cake?',o:['much','many','a lot','some'],e:'sugar không đếm được → How much.'},
+ {q:'How ____ eggs do we need?',o:['many','much','any','a'],e:'eggs đếm được số nhiều → How many.'},
+ {q:'Is there ____ milk in the fridge?',o:['any','some','many','a'],e:'Câu hỏi/phủ định dùng any.'},
+ {q:'I\'d like ____ water, please.',o:['some','any','many','a'],e:'Lời yêu cầu, mời → some.'},
+ {q:'There aren\'t ____ apples left.',o:['any','some','much','a'],e:'Câu phủ định → any.'},
+ {q:'You ____ eat too many sweets. They are bad for your teeth.',o:['shouldn\'t','should','don\'t should','not should'],e:'Lời khuyên không nên: shouldn\'t + V.'},
+ {q:'It took me two hours ____ the house.',o:['to clean','cleaning','clean','cleaned'],e:'It takes/took + người + time + to V.'},
+ {q:'The show begins ____ 7 p.m. ____ Sunday.',o:['at / on','on / at','in / on','at / in'],e:'at + giờ; on + thứ.'},
+ {q:'Trinh Cong Son was born ____ 1939.',o:['in','on','at','for'],e:'in + năm.'},
+ {q:'"____ is a can of winter melon juice?" – "It\'s 10,000 dong."',o:['How much','How many','What','How'],e:'Hỏi giá: How much.'},
+ {q:'"____ did you go last summer?" – "I went to Da Nang."',o:['Where','When','What','Who'],e:'Hỏi nơi chốn: Where.'},
+ {q:'Viết lại: "She likes reading comic books." → ____',o:['Her favourite activity is reading comic books.','Her favourite activity is read comic books.','She favourite activity is reading comic books.','Her favourite activity reads comic books.'],e:'Her favourite activity is + V-ing.'},
+ {q:'Viết lại: "Our maths homework is more difficult than our history homework." → Our history homework ____',o:['isn\'t as difficult as our maths homework.','is as difficult as our maths homework.','isn\'t more difficult as our maths homework.','isn\'t as difficult than our maths homework.'],e:'Đổi chỗ, dùng not as ... as.'},
+ {q:'Viết lại: "It\'s not good to spend too much time on phones." → ____',o:['You shouldn\'t spend too much time on phones.','You shouldn\'t spending too much time on phones.','You should spend too much time on phones.','You shouldn\'t to spend too much time on phones.'],e:'shouldn\'t + V nguyên mẫu.'},
+ {q:'Viết lại: "Lan spent two weeks finishing her project." → ____',o:['It took Lan two weeks to finish her project.','It takes Lan two weeks to finish her project.','It took Lan two weeks finishing her project.','It took two weeks Lan to finish her project.'],e:'spent → took; to finish.'},
+ {q:'"Would you like some orange juice?" – "____"',o:['Yes, please.','Yes, I like.','No, I don\'t.','You\'re welcome.'],e:'Nhận lời mời đồ ăn uống: Yes, please / No, thanks.'},
+ {q:'"How about going to the museum this Sunday?" – "____"',o:['That\'s a good idea.','I\'m fine, thanks.','You\'re welcome.','It\'s 10,000 dong.'],e:'Đồng ý với lời rủ.'},
+ {q:'"Thank you for helping me." – "____"',o:['You\'re welcome.','That\'s a pity.','Yes, please.','Never mind.'],e:'Đáp lại lời cảm ơn.'}
+];
+
+const Q_MORE={
+// ===== TOÁN =====
+t1:[
+ {q:'Số nào là số hữu tỉ âm?',o:['−3/4','0','2/5','1,5'],e:'Số hữu tỉ âm nhỏ hơn 0. Số 0 không âm cũng không dương.'},
+ {q:'So sánh −2/3 và −3/4.',o:['−2/3 > −3/4','−2/3 < −3/4','−2/3 = −3/4','Không so sánh được'],e:'−2/3 ≈ −0,667 và −3/4 = −0,75. Số âm nào có giá trị tuyệt đối nhỏ hơn thì lớn hơn.'},
+ {q:'Số đối của −5/7 là:',o:['5/7','−7/5','7/5','−5/7'],e:'Số đối của a là −a.'},
+ {q:'Tính 1/2 + (−1/3).',o:['1/6','−1/6','0','5/6'],e:'3/6 − 2/6 = 1/6.'},
+ {q:'Tính (−2/3) · (9/4).',o:['−3/2','3/2','−18/12','−2/3'],e:'(−2·9)/(3·4) = −18/12 = −3/2.'},
+ {q:'Tính (−3/4) : (1/2).',o:['−3/2','−3/8','3/2','−2/3'],e:'Chia cho 1/2 là nhân với 2: −3/4 · 2 = −3/2.'},
+ {q:'Tính (2/3)².',o:['4/9','4/6','2/9','6/9'],e:'Bình phương cả tử và mẫu.'},
+ {q:'Tính x³ · x² (x ≠ 0).',o:['x⁵','x⁶','x','2x⁵'],e:'Nhân hai lũy thừa cùng cơ số: cộng số mũ.'},
+ {q:'Tính (x³)².',o:['x⁶','x⁵','x⁹','2x³'],e:'Lũy thừa của lũy thừa: nhân số mũ.'},
+ {q:'Tính 5⁷ : 5⁴.',o:['5³ = 125','5¹¹','5²⁸','1'],e:'Chia hai lũy thừa cùng cơ số: trừ số mũ.'},
+ {q:'Tìm x biết x − 1/2 = 3/4.',o:['x = 5/4','x = 1/4','x = −1/4','x = 3/8'],e:'Chuyển vế: x = 3/4 + 1/2 = 3/4 + 2/4 = 5/4.'},
+ {q:'Thứ tự thực hiện phép tính (không có ngoặc) là:',o:['Lũy thừa → nhân, chia → cộng, trừ','Cộng, trừ → nhân, chia → lũy thừa','Từ trái sang phải bất kể phép tính','Nhân, chia → lũy thừa → cộng, trừ'],e:'Có ngoặc thì làm trong ngoặc trước: ( ) → [ ] → { }.'},
+ {q:'Khi chuyển một số hạng từ vế này sang vế kia của đẳng thức, ta phải:',o:['Đổi dấu số hạng đó','Giữ nguyên dấu','Nhân với −1 cả hai vế','Bỏ số hạng đó'],e:'Quy tắc chuyển vế: "+" thành "−", "−" thành "+".'},
+ {q:'Tính 2⁰ + (1/2)¹.',o:['3/2','1/2','1','5/2'],e:'Mọi số khác 0 mũ 0 bằng 1. 1 + 1/2 = 3/2.'}
+],
+t2:[
+ {q:'√49 = ?',o:['7','−7','49/2','±7'],e:'Căn bậc hai số học là số không âm: 7² = 49.'},
+ {q:'Số nào là số vô tỉ?',o:['√2','0,25','−3/5','√9'],e:'√2 = 1,41421356... (vô hạn không tuần hoàn). √9 = 3 là số hữu tỉ.'},
+ {q:'1/3 viết dưới dạng số thập phân là:',o:['0,(3)','0,3','0,33','3,0'],e:'Số thập phân vô hạn tuần hoàn chu kì 3.'},
+ {q:'|−3,5| = ?',o:['3,5','−3,5','0','±3,5'],e:'Giá trị tuyệt đối luôn không âm.'},
+ {q:'Tìm x biết |x| = 2.',o:['x = 2 hoặc x = −2','x = 2','x = −2','Không có x'],e:'Hai số có giá trị tuyệt đối bằng 2 là 2 và −2.'},
+ {q:'Tìm x biết |x| = −5.',o:['Không có x','x = 5','x = −5','x = ±5'],e:'Giá trị tuyệt đối không thể âm.'},
+ {q:'Làm tròn 3,14159 đến hàng phần trăm.',o:['3,14','3,15','3,1','3,142'],e:'Chữ số bỏ đi đầu tiên là 1 < 5 nên giữ nguyên.'},
+ {q:'Làm tròn 1 285 đến hàng trăm.',o:['1 300','1 200','1 280','1 290'],e:'Chữ số hàng chục là 8 ≥ 5 nên tăng hàng trăm lên 1.'},
+ {q:'Làm tròn số 4,3657 với độ chính xác 0,005.',o:['4,37','4,36','4,4','4,366'],e:'Độ chính xác 0,005 → làm tròn đến hàng phần trăm: 4,3657 → 4,37.'},
+ {q:'Tập hợp số thực kí hiệu là:',o:['ℝ','ℚ','ℕ','ℤ'],e:'ℕ số tự nhiên, ℤ số nguyên, ℚ số hữu tỉ, ℝ số thực, I số vô tỉ.'},
+ {q:'Khẳng định nào đúng?',o:['Mọi số hữu tỉ đều là số thực','Mọi số thực đều là số hữu tỉ','√2 là số hữu tỉ','Số 0 không phải số thực'],e:'Số thực gồm số hữu tỉ và số vô tỉ.'},
+ {q:'So sánh √5 và 2,3.',o:['√5 < 2,3','√5 > 2,3','√5 = 2,3','Không so sánh được'],e:'√5 ≈ 2,236 < 2,3.'},
+ {q:'Số thập phân nào là vô hạn tuần hoàn?',o:['0,1(6)','0,25','1,5','3,1415926...'],e:'0,1(6) = 0,1666... có chu kì 6.'}
+],
+t3:[
+ {q:'Hai góc kề bù có tổng số đo bằng:',o:['180°','90°','360°','60°'],e:'Hai góc kề bù có tổng 180°.'},
+ {q:'Góc xOy = 70°. Góc kề bù với nó có số đo:',o:['110°','70°','20°','290°'],e:'180° − 70° = 110°.'},
+ {q:'Hai góc đối đỉnh thì:',o:['Bằng nhau','Bù nhau','Phụ nhau','Kề nhau'],e:'Tính chất: hai góc đối đỉnh bằng nhau.'},
+ {q:'Tia phân giác chia góc 80° thành hai góc, mỗi góc bằng:',o:['40°','80°','20°','160°'],e:'Tia phân giác chia góc thành hai góc bằng nhau.'},
+ {q:'Đường thẳng c cắt a và b, có một cặp góc so le trong bằng nhau. Khi đó:',o:['a // b','a ⊥ b','a cắt b','a trùng b'],e:'Dấu hiệu nhận biết hai đường thẳng song song (hoặc cặp góc đồng vị bằng nhau).'},
+ {q:'Tiên đề Euclid: qua một điểm ở ngoài một đường thẳng có:',o:['Chỉ một đường thẳng song song với đường thẳng đó','Hai đường thẳng song song','Vô số đường thẳng song song','Không có đường thẳng song song'],e:'Đây là tiên đề Euclid.'},
+ {q:'a ⊥ c và b ⊥ c thì:',o:['a // b','a ⊥ b','a cắt b','Không kết luận được'],e:'Hai đường thẳng cùng vuông góc với đường thẳng thứ ba thì song song.'},
+ {q:'a // b và c ⊥ a thì:',o:['c ⊥ b','c // b','c trùng b','Không kết luận được'],e:'Một đường thẳng vuông góc với một trong hai đường song song thì vuông góc với đường kia.'},
+ {q:'a // b, đường thẳng c cắt a và b. Hai góc đồng vị:',o:['Bằng nhau','Bù nhau','Phụ nhau','Hơn kém 90°'],e:'Hai đường song song bị cắt: so le trong bằng nhau, đồng vị bằng nhau, trong cùng phía bù nhau.'},
+ {q:'a // b, c cắt a, b. Một góc trong cùng phía bằng 65°, góc còn lại bằng:',o:['115°','65°','25°','90°'],e:'Hai góc trong cùng phía bù nhau: 180° − 65° = 115°.'},
+ {q:'Một định lí gồm mấy phần?',o:['Giả thiết và kết luận','Chỉ có kết luận','Đề bài và đáp số','Hình vẽ và lời giải'],e:'Định lí dạng "Nếu ... (giả thiết) thì ... (kết luận)".'}
+],
+t4:[
+ {q:'Tổng ba góc của một tam giác bằng:',o:['180°','90°','360°','270°'],e:'Định lí tổng ba góc trong tam giác.'},
+ {q:'Tam giác ABC có góc A = 50°, góc B = 60°. Góc C bằng:',o:['70°','80°','60°','110°'],e:'180° − 50° − 60° = 70°.'},
+ {q:'Tam giác vuông có một góc nhọn 35°. Góc nhọn còn lại bằng:',o:['55°','65°','145°','35°'],e:'Hai góc nhọn của tam giác vuông phụ nhau: 90° − 35° = 55°.'},
+ {q:'ΔABC = ΔMNP. Cạnh tương ứng với AB là:',o:['MN','NP','MP','PM'],e:'Viết theo thứ tự đỉnh tương ứng: A↔M, B↔N, C↔P.'},
+ {q:'ΔABC và ΔDEF có AB = DE, BC = EF, AC = DF. Hai tam giác bằng nhau theo trường hợp:',o:['cạnh – cạnh – cạnh','cạnh – góc – cạnh','góc – cạnh – góc','Không bằng nhau'],e:'Ba cặp cạnh bằng nhau → c.c.c.'},
+ {q:'ΔABC và ΔDEF có AB = DE, góc B = góc E, BC = EF. Trường hợp bằng nhau:',o:['cạnh – góc – cạnh','cạnh – cạnh – cạnh','góc – cạnh – góc','cạnh huyền – góc nhọn'],e:'Góc B xen giữa hai cạnh AB, BC → c.g.c.'},
+ {q:'ΔABC và ΔDEF có góc B = góc E, BC = EF, góc C = góc F. Trường hợp bằng nhau:',o:['góc – cạnh – góc','cạnh – góc – cạnh','cạnh – cạnh – cạnh','Không đủ điều kiện'],e:'Cạnh BC kề hai góc B, C → g.c.g.'},
+ {q:'Trong tam giác cân, hai góc ở đáy:',o:['Bằng nhau','Bù nhau','Phụ nhau','Bằng 60°'],e:'Tính chất tam giác cân.'},
+ {q:'Tam giác cân có góc ở đỉnh 40°. Mỗi góc ở đáy bằng:',o:['70°','40°','140°','50°'],e:'(180° − 40°) : 2 = 70°.'},
+ {q:'Mỗi góc của tam giác đều bằng:',o:['60°','45°','90°','30°'],e:'180° : 3 = 60°.'},
+ {q:'Đường trung trực của đoạn thẳng AB là đường thẳng:',o:['Vuông góc với AB tại trung điểm của AB','Đi qua A và song song AB','Đi qua trung điểm AB','Vuông góc với AB tại A'],e:'Cần đủ hai ý: vuông góc + tại trung điểm.'},
+ {q:'Điểm M nằm trên đường trung trực của đoạn AB thì:',o:['MA = MB','MA > MB','MA = 2MB','MA ⊥ MB'],e:'Điểm thuộc trung trực cách đều hai đầu mút.'},
+ {q:'Hai tam giác vuông bằng nhau nếu có cạnh huyền và một góc nhọn tương ứng bằng nhau. Đúng hay sai?',o:['Đúng','Sai'],e:'Trường hợp cạnh huyền – góc nhọn.'}
+],
+t5:[
+ {q:'Biểu đồ hình quạt tròn thường dùng để:',o:['Biểu diễn tỉ lệ phần trăm các phần so với tổng thể','Biểu diễn sự thay đổi theo thời gian','Vẽ hình tam giác','Đo góc'],e:'Tổng các phần trong biểu đồ hình quạt là 100%.'},
+ {q:'Biểu đồ đoạn thẳng thường dùng để:',o:['Biểu diễn sự thay đổi của một đại lượng theo thời gian','Biểu diễn tỉ lệ phần trăm','Thống kê màu sắc','Vẽ đường trung trực'],e:'Ví dụ: nhiệt độ các ngày trong tuần.'},
+ {q:'Trong biểu đồ hình quạt, phần chiếm 25% ứng với hình quạt có góc ở tâm:',o:['90°','25°','45°','180°'],e:'25% × 360° = 90°.'},
+ {q:'Dữ liệu nào là dữ liệu định tính (không phải số)?',o:['Môn học yêu thích của các bạn','Chiều cao của các bạn','Số anh chị em','Điểm kiểm tra'],e:'Dữ liệu định tính mô tả tính chất, không phải con số.'},
+ {q:'Lớp có 40 bạn, 10 bạn thích bóng đá. Tỉ lệ phần trăm bạn thích bóng đá là:',o:['25%','10%','40%','4%'],e:'10 : 40 × 100% = 25%.'},
+ {q:'Một biểu đồ hình quạt có các phần 40%, 35% và x%. Giá trị x là:',o:['25','75','35','15'],e:'100 − 40 − 35 = 25.'}
+],
+// ===== KHTN =====
+k1:[
+ {q:'Nguyên tử gồm hạt nhân và lớp vỏ. Hạt nhân được tạo bởi:',o:['Proton và neutron','Electron và proton','Chỉ có electron','Neutron và electron'],e:'Vỏ nguyên tử gồm các electron.'},
+ {q:'Hạt nào mang điện tích dương?',o:['Proton','Electron','Neutron','Cả ba'],e:'Proton (+), electron (−), neutron không mang điện.'},
+ {q:'Hạt KHÔNG mang điện là:',o:['Neutron','Proton','Electron','Hạt nhân'],e:'neutron = trung hòa.'},
+ {q:'Trong nguyên tử, số proton:',o:['Bằng số electron','Bằng số neutron','Luôn gấp đôi số electron','Bằng 0'],e:'Nguyên tử trung hòa về điện nên số p = số e.'},
+ {q:'Khối lượng nguyên tử tập trung chủ yếu ở:',o:['Hạt nhân','Lớp vỏ electron','Electron lớp ngoài cùng','Đều nhau ở mọi phần'],e:'Electron rất nhẹ so với proton và neutron.'},
+ {q:'Đơn vị khối lượng nguyên tử là:',o:['amu','gam','kg','mol'],e:'amu (atomic mass unit).'},
+ {q:'Nguyên tử carbon có 6 proton. Số electron là:',o:['6','12','3','0'],e:'Số e = số p.'},
+ {q:'Nguyên tử nhôm có 13 electron, sắp xếp thành mấy lớp?',o:['3 lớp (2, 8, 3)','2 lớp','4 lớp','1 lớp'],e:'Lớp 1 tối đa 2e, lớp 2 tối đa 8e, còn 3e ở lớp 3.'},
+ {q:'Nguyên tố hóa học là tập hợp những nguyên tử có cùng:',o:['Số proton trong hạt nhân','Số neutron','Khối lượng','Số lớp electron'],e:'Số proton đặc trưng cho nguyên tố.'},
+ {q:'Kí hiệu hóa học của nguyên tố sắt là:',o:['Fe','S','Si','F'],e:'Fe (ferrum). S là lưu huỳnh, Si là silicon, F là fluorine.'},
+ {q:'Kí hiệu Na là của nguyên tố nào?',o:['Sodium (natri)','Nitrogen','Neon','Nickel'],e:'Nitrogen: N, Neon: Ne, Nickel: Ni.'},
+ {q:'Cách viết kí hiệu hóa học nào đúng?',o:['Ca','CA','ca','cA'],e:'Chữ cái đầu viết hoa, chữ thứ hai (nếu có) viết thường.'}
+],
+k2:[
+ {q:'Các nguyên tố trong bảng tuần hoàn được sắp xếp theo chiều tăng dần của:',o:['Điện tích hạt nhân (số proton)','Khối lượng riêng','Số neutron','Nhiệt độ sôi'],e:'Số hiệu nguyên tử = số proton.'},
+ {q:'Chu kì là dãy các nguyên tố có cùng:',o:['Số lớp electron','Số electron lớp ngoài cùng','Số neutron','Khối lượng'],e:'Số thứ tự chu kì = số lớp electron.'},
+ {q:'Nhóm A gồm các nguyên tố có cùng:',o:['Số electron lớp ngoài cùng','Số lớp electron','Khối lượng nguyên tử','Số neutron'],e:'Số thứ tự nhóm A = số e lớp ngoài cùng.'},
+ {q:'Bảng tuần hoàn có bao nhiêu chu kì?',o:['7','8','18','3'],e:'7 chu kì, 18 cột (8 nhóm A và 8 nhóm B).'},
+ {q:'Mg có 12 electron (2, 8, 2). Mg ở chu kì và nhóm nào?',o:['Chu kì 3, nhóm IIA','Chu kì 2, nhóm IIIA','Chu kì 2, nhóm IIA','Chu kì 3, nhóm IIIA'],e:'3 lớp e → chu kì 3; 2e lớp ngoài → nhóm IIA.'},
+ {q:'Nhóm VIIIA gồm các nguyên tố:',o:['Khí hiếm','Kim loại mạnh','Phi kim mạnh','Kim loại chuyển tiếp'],e:'He, Ne, Ar... rất bền, khó phản ứng.'},
+ {q:'Ô nguyên tố KHÔNG cho biết thông tin nào?',o:['Giá bán của nguyên tố','Số hiệu nguyên tử','Kí hiệu hóa học','Khối lượng nguyên tử'],e:'Ô nguyên tố: số hiệu, kí hiệu, tên, khối lượng nguyên tử.'},
+ {q:'Nhóm IA (trừ H) gồm các:',o:['Kim loại hoạt động mạnh','Khí hiếm','Phi kim mạnh','Á kim'],e:'Li, Na, K... là kim loại kiềm.'},
+ {q:'Nhóm VIIA gồm các:',o:['Phi kim hoạt động mạnh (halogen)','Khí hiếm','Kim loại kiềm','Kim loại nặng'],e:'F, Cl, Br, I.'}
+],
+k3:[
+ {q:'Chất nào là đơn chất?',o:['O₂','H₂O','CO₂','NaCl'],e:'Đơn chất tạo từ một nguyên tố.'},
+ {q:'Chất nào là hợp chất?',o:['H₂O','O₂','Fe','N₂'],e:'Hợp chất tạo từ hai nguyên tố trở lên.'},
+ {q:'Khối lượng phân tử nước H₂O là (H = 1, O = 16):',o:['18 amu','17 amu','34 amu','16 amu'],e:'2·1 + 16 = 18.'},
+ {q:'Khối lượng phân tử CO₂ là (C = 12, O = 16):',o:['44 amu','28 amu','40 amu','32 amu'],e:'12 + 2·16 = 44.'},
+ {q:'Liên kết trong phân tử NaCl (muối ăn) là:',o:['Liên kết ion','Liên kết cộng hóa trị','Liên kết kim loại','Không có liên kết'],e:'Na nhường e, Cl nhận e → ion Na⁺ và Cl⁻ hút nhau.'},
+ {q:'Liên kết trong phân tử H₂O là:',o:['Liên kết cộng hóa trị','Liên kết ion','Liên kết kim loại','Liên kết hydrogen'],e:'Các nguyên tử dùng chung electron.'},
+ {q:'Hóa trị của H và O lần lượt là:',o:['I và II','II và I','I và I','II và II'],e:'Quy ước H hóa trị I; O thường hóa trị II.'},
+ {q:'Công thức hóa học của hợp chất tạo bởi C (IV) và O (II) là:',o:['CO₂','CO','C₂O','CO₄'],e:'Quy tắc hóa trị: IV·1 = II·2.'},
+ {q:'Công thức hợp chất của Al (III) và O (II) là:',o:['Al₂O₃','AlO','Al₃O₂','AlO₃'],e:'III·2 = II·3 = 6.'},
+ {q:'Trong hợp chất SO₂, lưu huỳnh có hóa trị:',o:['IV','II','VI','I'],e:'x·1 = II·2 → x = IV.'},
+ {q:'Phần trăm khối lượng C trong CO₂ (C = 12, O = 16) xấp xỉ:',o:['27,3%','12%','50%','72,7%'],e:'12 : 44 × 100% ≈ 27,3%.'}
+],
+k4:[
+ {q:'Công thức tính tốc độ là:',o:['v = s : t','v = s · t','v = t : s','v = s + t'],e:'s quãng đường, t thời gian.'},
+ {q:'Một ô tô đi 120 km trong 2 giờ. Tốc độ của ô tô là:',o:['60 km/h','240 km/h','30 km/h','122 km/h'],e:'120 : 2 = 60 km/h.'},
+ {q:'36 km/h bằng bao nhiêu m/s?',o:['10 m/s','36 m/s','3,6 m/s','100 m/s'],e:'Chia cho 3,6: 36 : 3,6 = 10.'},
+ {q:'Bạn An đi xe đạp với tốc độ 12 km/h trong 0,5 giờ. Quãng đường An đi được là:',o:['6 km','24 km','12,5 km','11,5 km'],e:'s = v · t = 12 · 0,5 = 6 km.'},
+ {q:'Đơn vị đo tốc độ trong hệ đo lường chính thức ở nước ta là:',o:['m/s và km/h','m và km','giây và giờ','N và kg'],e:'Đơn vị tốc độ = đơn vị độ dài / đơn vị thời gian.'},
+ {q:'Trên đồ thị quãng đường – thời gian, đoạn nằm ngang (song song trục thời gian) cho biết vật:',o:['Đang đứng yên','Chuyển động nhanh dần','Chuyển động đều','Đi lùi'],e:'Thời gian tăng nhưng quãng đường không đổi.'},
+ {q:'Đồ thị quãng đường – thời gian là một đường thẳng nghiêng đi lên cho biết:',o:['Vật chuyển động với tốc độ không đổi','Vật đứng yên','Vật dừng lại','Vật quay tròn'],e:'Đường càng dốc thì tốc độ càng lớn.'},
+ {q:'Để đo tốc độ của vật nhỏ chuyển động nhanh trong phòng thí nghiệm, ta dùng:',o:['Đồng hồ đo thời gian hiện số và cổng quang điện','Thước dây và đồng hồ treo tường','Cân đồng hồ','Nhiệt kế'],e:'Cổng quang điện bật/tắt đồng hồ chính xác.'},
+ {q:'Thiết bị "bắn tốc độ" của cảnh sát giao thông dùng để:',o:['Đo tốc độ phương tiện, phát hiện chạy quá tốc độ','Đo nhiệt độ động cơ','Đo khối lượng xe','Đo độ ồn'],e:'Chạy quá tốc độ gây nguy hiểm vì khó dừng kịp.'},
+ {q:'Vì sao cần giữ khoảng cách an toàn giữa các xe?',o:['Để có đủ quãng đường dừng xe, tránh va chạm','Để xe chạy nhanh hơn','Để tiết kiệm xăng','Để đường đẹp hơn'],e:'Tốc độ càng lớn thì khoảng cách an toàn càng lớn.'}
+],
+k5:[
+ {q:'Các vật phát ra âm thanh (nguồn âm) đều:',o:['Dao động','Đứng yên','Nóng lên','Phát sáng'],e:'Ví dụ: dây đàn rung, mặt trống rung.'},
+ {q:'Âm thanh KHÔNG truyền được trong:',o:['Chân không','Không khí','Nước','Thép'],e:'Sóng âm cần môi trường rắn, lỏng hoặc khí.'},
+ {q:'Âm truyền nhanh nhất trong môi trường nào?',o:['Chất rắn','Chất lỏng','Chất khí','Chân không'],e:'Tốc độ: rắn > lỏng > khí.'},
+ {q:'Tần số là:',o:['Số dao động trong 1 giây','Độ lệch lớn nhất khỏi vị trí cân bằng','Tốc độ truyền âm','Độ to của âm'],e:'Đơn vị tần số là hertz (Hz).'},
+ {q:'Một vật dao động 5 000 lần trong 20 giây. Tần số dao động là:',o:['250 Hz','100 000 Hz','25 Hz','4 Hz'],e:'5 000 : 20 = 250 Hz.'},
+ {q:'Tai người nghe được âm có tần số trong khoảng:',o:['20 Hz đến 20 000 Hz','0 Hz đến 20 Hz','Trên 20 000 Hz','100 Hz đến 1 000 Hz'],e:'Dưới 20 Hz là hạ âm, trên 20 000 Hz là siêu âm.'},
+ {q:'Tần số dao động càng lớn thì âm:',o:['Càng cao (bổng)','Càng thấp (trầm)','Càng to','Càng nhỏ'],e:'Độ cao phụ thuộc tần số.'},
+ {q:'Biên độ dao động càng lớn thì âm:',o:['Càng to','Càng cao','Càng trầm','Càng nhỏ'],e:'Độ to phụ thuộc biên độ.'},
+ {q:'Vật nào phản xạ âm tốt?',o:['Mặt tường gạch nhẵn, cứng','Rèm vải','Đệm mút','Thảm len'],e:'Vật cứng, nhẵn phản xạ tốt; vật mềm, xốp hấp thụ âm tốt.'},
+ {q:'Biện pháp nào giúp chống ô nhiễm tiếng ồn?',o:['Trồng nhiều cây xanh, dùng tường cách âm','Bật loa thật to','Mở cửa sổ khi đường ồn','Bấm còi liên tục'],e:'Ngăn chặn đường truyền âm hoặc giảm độ to nguồn âm.'},
+ {q:'Tiếng vang là:',o:['Âm phản xạ nghe được cách âm trực tiếp ít nhất 1/15 giây','Âm rất to','Âm có tần số cao','Âm không truyền được'],e:'Ví dụ khi hét trong hang động.'}
+],
+// ===== LỊCH SỬ =====
+s1:[
+ {q:'Đế quốc Tây La Mã sụp đổ vào năm nào?',o:['476','1492','1453','1789'],e:'Năm 476, người Giéc-man tràn vào, lập nhiều vương quốc mới.'},
+ {q:'Hai giai cấp cơ bản của xã hội phong kiến Tây Âu là:',o:['Lãnh chúa và nông nô','Địa chủ và nông dân','Quý tộc và nô lệ','Tư sản và vô sản'],e:'Nông nô phải nộp tô, lao dịch cho lãnh chúa.'},
+ {q:'Đơn vị kinh tế, chính trị cơ bản của Tây Âu thời phong kiến sơ kì là:',o:['Lãnh địa','Thành thị','Công xã','Đồn điền'],e:'Kinh tế lãnh địa mang tính tự cấp, tự túc.'},
+ {q:'Từ khoảng thế kỉ XI, ở Tây Âu xuất hiện các thành thị. Cư dân chủ yếu là:',o:['Thợ thủ công và thương nhân','Lãnh chúa','Nông nô','Tu sĩ'],e:'Thành thị là nơi sản xuất, buôn bán hàng hóa.'},
+ {q:'Năm 1492, ai đã đến được châu Mỹ?',o:['Cô-lôm-bô','Ma-gien-lăng','Va-xcô đơ Ga-ma','Đi-a-xơ'],e:'C. Cô-lôm-bô vượt Đại Tây Dương.'},
+ {q:'Năm 1498, Va-xcô đơ Ga-ma đã:',o:['Đến Ấn Độ bằng đường biển','Đi vòng quanh thế giới','Tìm ra châu Mỹ','Đến mũi Hảo Vọng lần đầu'],e:'Mở ra đường biển từ châu Âu sang phương Đông.'},
+ {q:'Chuyến đi vòng quanh thế giới đầu tiên (1519–1522) do ai chỉ huy?',o:['Ma-gien-lăng','Cô-lôm-bô','Va-xcô đơ Ga-ma','Đi-a-xơ'],e:'Chứng minh Trái Đất hình cầu.'},
+ {q:'Hệ quả TIÊU CỰC của các cuộc phát kiến địa lí là:',o:['Mở đầu quá trình xâm chiếm thuộc địa và buôn bán nô lệ','Tìm ra con đường mới','Mở rộng thị trường','Hiểu biết thêm về Trái Đất'],e:'Ba lựa chọn còn lại là hệ quả tích cực.'},
+ {q:'Phong trào Văn hóa Phục hưng bắt đầu ở nước nào?',o:['I-ta-li-a','Pháp','Anh','Đức'],e:'Kế thừa văn hóa cổ đại Hy Lạp – La Mã, đề cao giá trị con người.'},
+ {q:'Tác giả bức họa "Nàng Mô-na Li-da" là:',o:['Lê-ô-na đơ Vin-xi','Sếch-xpia','Cô-péc-ních','Mi-ken-lăng-giơ'],e:'Lê-ô-na đơ Vin-xi, danh họa thời Phục hưng.'},
+ {q:'Năm 1517, ai mở đầu phong trào Cải cách tôn giáo ở Đức?',o:['M. Lu-thơ','G. Can-vanh','Cô-lôm-bô','Sếch-xpia'],e:'Lu-thơ phản đối việc bán "giấy xá tội".'},
+ {q:'Kết quả của phong trào Cải cách tôn giáo là:',o:['Ra đời đạo Tin Lành, Thiên Chúa giáo bị chia làm hai','Thiên Chúa giáo bị xóa bỏ','Phát kiến địa lí bắt đầu','Lãnh địa phong kiến ra đời'],e:'Hình thành Tin Lành bên cạnh Công giáo.'}
+],
+s2:[
+ {q:'Nhà Đường ở Trung Quốc tồn tại trong khoảng thời gian:',o:['618–907','1368–1644','1644–1911','221–206 TCN'],e:'Thời Đường là thời thịnh vượng của phong kiến Trung Quốc.'},
+ {q:'Triều đại phong kiến cuối cùng của Trung Quốc là:',o:['Nhà Thanh','Nhà Minh','Nhà Tống','Nhà Đường'],e:'Nhà Thanh (1644–1911).'},
+ {q:'Bốn phát minh lớn của Trung Quốc thời phong kiến là:',o:['La bàn, giấy, thuốc súng, kĩ thuật in','Máy hơi nước, điện, ô tô, điện thoại','Lịch, chữ số, bánh xe, kim loại','Kính thiên văn, đồng hồ, tàu thủy, súng'],e:'Tứ đại phát minh.'},
+ {q:'Tác phẩm nào KHÔNG thuộc "tứ đại danh tác" của Trung Quốc?',o:['Truyện Kiều','Tam quốc diễn nghĩa','Tây du kí','Hồng lâu mộng'],e:'Truyện Kiều là của Nguyễn Du (Việt Nam). Bộ thứ tư là Thủy hử.'},
+ {q:'Hai nhà thơ nổi tiếng thời Đường là:',o:['Lý Bạch, Đỗ Phủ','Lu-thơ, Can-vanh','Ngô Thừa Ân, Tào Tuyết Cần','Khổng Tử, Mạnh Tử'],e:'Thơ Đường đạt đỉnh cao.'},
+ {q:'Vương triều nào ở Ấn Độ để lại lăng Ta-giơ Ma-han?',o:['Mô-gôn','Gúp-ta','Hồi giáo Đê-li','Ma-uri-a'],e:'Vương triều Mô-gôn (thế kỉ XVI–XIX).'},
+ {q:'Dưới vương triều Gúp-ta, Ấn Độ có điểm nổi bật gì?',o:['Thống nhất, kinh tế và văn hóa phát triển rực rỡ','Bị người Mông Cổ cai trị','Hồi giáo trở thành quốc giáo','Bắt đầu phát kiến địa lí'],e:'Gúp-ta (thế kỉ IV–VI).'},
+ {q:'Hai tôn giáo ra đời ở Ấn Độ là:',o:['Phật giáo và Ấn Độ giáo (Hin-đu)','Hồi giáo và Thiên Chúa giáo','Nho giáo và Đạo giáo','Tin Lành và Công giáo'],e:'Ấn Độ là quê hương của Phật giáo và Hin-đu giáo.'},
+ {q:'Quốc gia nào ở Đông Nam Á có quần thể kiến trúc Ăng-co?',o:['Campuchia','Lào','Thái Lan','Mi-an-ma'],e:'Ăng-co Vát, Ăng-co Thom.'},
+ {q:'Thời kì Ăng-co (802–1432) là thời kì:',o:['Phát triển nhất của vương quốc Campuchia','Suy yếu của Campuchia','Lào được thống nhất','Đại Việt ra đời'],e:'Campuchia mở rộng lãnh thổ, kinh tế văn hóa phát triển.'},
+ {q:'Năm 1353, ai thống nhất các mường Lào, lập nước Lan Xang?',o:['Pha Ngừm','Giay-a-vác-man II','Lu-thơ','Ma-gien-lăng'],e:'Lan Xang nghĩa là "Triệu Voi".'},
+ {q:'Công trình kiến trúc tiêu biểu của Lào là:',o:['Thạt Luổng','Ăng-co Vát','Bô-rô-bu-đua','Kim tự tháp'],e:'Thạt Luổng ở Viêng Chăn.'},
+ {q:'Đền Bô-rô-bu-đua nằm ở quốc gia nào ngày nay?',o:['In-đô-nê-xi-a','Campuchia','Mi-an-ma','Thái Lan'],e:'Công trình Phật giáo nổi tiếng trên đảo Gia-va.'}
+],
+// ===== ĐỊA LÍ =====
+d1:[
+ {q:'Châu Âu ngăn cách với châu Á bởi:',o:['Dãy U-ran','Dãy Hi-ma-lay-a','Sông Nin','Kênh Xuy-ê'],e:'Châu Âu và châu Á cùng nằm trên lục địa Á – Âu.'},
+ {q:'Châu Âu giáp với các biển và đại dương nào?',o:['Bắc Băng Dương, Đại Tây Dương, Địa Trung Hải','Thái Bình Dương, Ấn Độ Dương','Ấn Độ Dương, Biển Đỏ','Chỉ có Đại Tây Dương'],e:'Ba mặt giáp biển và đại dương.'},
+ {q:'Dạng địa hình chiếm phần lớn diện tích châu Âu là:',o:['Đồng bằng','Núi cao','Sơn nguyên','Hoang mạc'],e:'Đồng bằng chiếm khoảng 2/3 diện tích.'},
+ {q:'Phần lớn châu Âu nằm trong đới khí hậu:',o:['Ôn đới','Nhiệt đới','Xích đạo','Cực'],e:'Phía tây ôn đới hải dương, phía đông ôn đới lục địa, phía nam cận nhiệt Địa Trung Hải.'},
+ {q:'Sông dài nhất châu Âu là:',o:['Von-ga','Đa-nuyp','Rai-nơ','Nin'],e:'Sông Nin ở châu Phi.'},
+ {q:'Đặc điểm dân cư nổi bật của châu Âu là:',o:['Cơ cấu dân số già, tỉ lệ dân thành thị cao','Dân số rất trẻ','Phần lớn sống ở nông thôn','Dân số tăng rất nhanh'],e:'Tỉ lệ người trên 65 tuổi cao; khoảng 3/4 dân sống ở đô thị.'},
+ {q:'Đồng tiền chung của nhiều nước trong Liên minh châu Âu (EU) là:',o:['Ơ-rô (Euro)','Đô la','Yên','Bảng Anh'],e:'EU là một trong những trung tâm kinh tế lớn nhất thế giới.'},
+ {q:'Biện pháp bảo vệ môi trường không khí ở châu Âu là:',o:['Giảm khí thải, phát triển năng lượng tái tạo','Đốt nhiều than','Tăng số xe cá nhân','Chặt rừng'],e:'Châu Âu dùng năng lượng gió, mặt trời, kiểm soát khí thải.'}
+],
+d2:[
+ {q:'Châu Á là châu lục:',o:['Rộng lớn nhất thế giới','Nhỏ nhất thế giới','Lạnh nhất thế giới','Ít dân nhất thế giới'],e:'Diện tích khoảng 44,4 triệu km² (kể cả đảo).'},
+ {q:'Châu Á KHÔNG giáp đại dương nào?',o:['Đại Tây Dương','Thái Bình Dương','Ấn Độ Dương','Bắc Băng Dương'],e:'Châu Á giáp Bắc Băng Dương, Thái Bình Dương, Ấn Độ Dương.'},
+ {q:'Đỉnh núi cao nhất thế giới (Ê-vơ-rét) thuộc dãy núi:',o:['Hi-ma-lay-a','U-ran','An-đét','An-pơ'],e:'Cao khoảng 8 848 m.'},
+ {q:'Địa hình châu Á có đặc điểm:',o:['Núi và sơn nguyên cao chiếm khoảng 3/4 diện tích','Chủ yếu là đồng bằng','Toàn đồi thấp','Bằng phẳng nhất thế giới'],e:'Nhiều núi cao, đồ sộ nhất thế giới.'},
+ {q:'Kiểu khí hậu phổ biến ở Đông Nam Á, Nam Á là:',o:['Khí hậu gió mùa','Khí hậu lục địa khô hạn','Khí hậu cực','Khí hậu Địa Trung Hải'],e:'Châu Á có hai kiểu chính: gió mùa và lục địa.'},
+ {q:'Sông nào KHÔNG thuộc châu Á?',o:['Sông Von-ga','Sông Mê Công','Sông Trường Giang','Sông Hằng'],e:'Von-ga ở châu Âu.'},
+ {q:'Châu Á là nơi ra đời của tôn giáo nào?',o:['Cả Phật giáo, Ấn Độ giáo, Ki-tô giáo và Hồi giáo','Chỉ Phật giáo','Chỉ Hồi giáo','Không tôn giáo lớn nào'],e:'Ấn Độ: Phật giáo, Ấn Độ giáo; Tây Á: Ki-tô giáo, Hồi giáo.'},
+ {q:'Năm 2020, dân số châu Á khoảng:',o:['Hơn 4,6 tỉ người, chiếm khoảng 60% dân số thế giới','1 tỉ người','10 tỉ người','Ít nhất thế giới'],e:'Châu Á đông dân nhất thế giới.'},
+ {q:'Việt Nam thuộc khu vực nào của châu Á?',o:['Đông Nam Á','Đông Á','Nam Á','Tây Á'],e:'Châu Á gồm Bắc Á, Trung Á, Tây Á, Nam Á, Đông Á, Đông Nam Á.'},
+ {q:'Khu vực châu Á giàu dầu mỏ nhất là:',o:['Tây Á','Bắc Á','Đông Nam Á','Đông Á'],e:'Tây Á (Trung Đông) có trữ lượng dầu mỏ lớn.'}
+],
+// ===== GDCD =====
+g1:[
+ {q:'Hành vi nào thể hiện tự hào về truyền thống quê hương?',o:['Tìm hiểu, giới thiệu lễ hội và món ăn quê mình với bạn bè','Chê bai phong tục quê mình','Viết bậy lên di tích','Không quan tâm lịch sử địa phương'],e:'Tự hào thể hiện bằng việc tìm hiểu, giữ gìn và phát huy.'},
+ {q:'Quan tâm, cảm thông và chia sẻ là:',o:['Biết để ý, thấu hiểu và giúp đỡ khi người khác gặp khó khăn','Chỉ lo cho bản thân','Thương hại người khác','Cho tiền mọi người'],e:'Đó là phẩm chất tốt đẹp, giúp mọi người gắn bó hơn.'},
+ {q:'Bạn cùng lớp bị ốm nghỉ học dài ngày. Việc làm nào thể hiện sự quan tâm, chia sẻ?',o:['Chép bài giúp và đến thăm bạn','Mặc kệ vì không phải việc của mình','Kể chuyện bạn ốm để trêu','Chờ bạn tự lo'],e:'Giúp đỡ bằng việc làm cụ thể.'},
+ {q:'Học tập tự giác là:',o:['Chủ động học mà không cần ai nhắc nhở','Học khi bố mẹ ép','Chỉ học khi sắp thi','Chép bài của bạn'],e:'Tích cực là cố gắng, sáng tạo, vượt khó trong học tập.'},
+ {q:'Biểu hiện của học tập tích cực là:',o:['Hăng hái phát biểu, tự tìm thêm tài liệu','Ngủ gật trong lớp','Nhờ bạn làm hộ bài','Chỉ học thuộc lòng không hiểu'],e:'Tích cực = chủ động tham gia, tìm tòi.'},
+ {q:'Giữ chữ tín là:',o:['Coi trọng, giữ gìn niềm tin của mọi người đối với mình','Luôn nói hay','Hứa thật nhiều','Chỉ giữ lời với người thân'],e:'Biểu hiện: làm đúng lời hứa, lời nói đi đôi với việc làm.'},
+ {q:'Người giữ chữ tín sẽ:',o:['Được mọi người tin tưởng, tôn trọng','Bị mọi người xa lánh','Không có bạn','Bị thiệt thòi mãi'],e:'Chữ tín giúp xây dựng các mối quan hệ tốt.'},
+ {q:'Hành vi nào KHÔNG giữ chữ tín?',o:['Hứa trả sách cho bạn đúng hẹn nhưng lại quên mấy tuần','Đến đúng giờ hẹn','Làm đúng cam kết với thầy cô','Báo trước khi không thể giữ hẹn'],e:'Nếu không thể giữ lời, cần báo và xin lỗi.'},
+ {q:'Di sản văn hóa gồm:',o:['Di sản văn hóa vật thể và phi vật thể','Chỉ có đình chùa','Chỉ có bài hát','Chỉ có đồ cổ'],e:'Là sản phẩm có giá trị lịch sử, văn hóa, khoa học, truyền từ thế hệ này sang thế hệ khác.'},
+ {q:'Đâu là di sản văn hóa PHI VẬT THỂ?',o:['Nhã nhạc cung đình Huế','Thành nhà Hồ','Vịnh Hạ Long','Văn Miếu – Quốc Tử Giám'],e:'Phi vật thể: lễ hội, âm nhạc, tri thức dân gian. Vịnh Hạ Long là di sản thiên nhiên.'},
+ {q:'Việc làm nào góp phần bảo tồn di sản văn hóa?',o:['Không xả rác, không viết vẽ bậy khi tham quan di tích','Lấy gạch ở di tích về làm kỉ niệm','Khắc tên lên tường cổ','Buôn bán cổ vật trái phép'],e:'Pháp luật nghiêm cấm phá hoại, chiếm đoạt di sản.'},
+ {q:'Căng thẳng tâm lí là:',o:['Tình trạng chịu áp lực về tinh thần, thể chất','Một bệnh truyền nhiễm','Cảm giác vui vẻ','Lúc ngủ ngon'],e:'Dấu hiệu: mệt mỏi, chán ăn, khó ngủ, dễ cáu.'},
+ {q:'Cách ứng phó với căng thẳng lành mạnh là:',o:['Tập thể dục, chia sẻ với người tin cậy, nghỉ ngơi hợp lí','Thức khuya chơi game','Giữ kín một mình, không nói với ai','Bỏ ăn'],e:'Yêu thương bản thân, suy nghĩ tích cực.'},
+ {q:'Nguyên nhân khách quan gây căng thẳng ở học sinh thường là:',o:['Áp lực học tập, thi cử','Ăn đủ chất','Ngủ đủ giấc','Có nhiều bạn tốt'],e:'Cần sắp xếp thời gian học tập, nghỉ ngơi hợp lí.'}
+],
+// ===== TIN HỌC =====
+i1:[
+ {q:'Thiết bị nào là thiết bị VÀO (nhập dữ liệu)?',o:['Bàn phím','Màn hình','Máy in','Loa'],e:'Thiết bị vào: bàn phím, chuột, micro, máy quét, webcam.'},
+ {q:'Thiết bị nào là thiết bị RA?',o:['Máy in','Chuột','Micro','Máy quét'],e:'Thiết bị ra: màn hình, máy in, loa, tai nghe.'},
+ {q:'Màn hình cảm ứng là thiết bị:',o:['Vừa vào vừa ra','Chỉ vào','Chỉ ra','Lưu trữ'],e:'Vừa hiển thị, vừa nhận thao tác chạm.'},
+ {q:'Việc làm nào đúng khi dùng máy tính an toàn?',o:['Tắt máy đúng cách trước khi rút điện','Ăn uống bên bàn phím','Rút điện khi máy đang chạy','Lau máy bằng khăn ướt khi đang bật'],e:'Bảo vệ thiết bị và an toàn điện.'},
+ {q:'Hệ điều hành là:',o:['Phần mềm quản lí và điều khiển hoạt động chung của máy tính','Phần mềm soạn thảo văn bản','Một thiết bị phần cứng','Một trang web'],e:'Ví dụ: Windows, macOS, Linux, Android, iOS.'},
+ {q:'Phần mềm nào là phần mềm ỨNG DỤNG?',o:['Microsoft Word','Windows','Android','Linux'],e:'Phần mềm ứng dụng giúp làm công việc cụ thể.'},
+ {q:'Phần mở rộng của tệp cho biết:',o:['Kiểu (loại) tệp','Dung lượng tệp','Người tạo tệp','Ngày tạo tệp'],e:'Ví dụ .docx văn bản, .jpg ảnh, .mp3 âm thanh.'},
+ {q:'Tệp chương trình trong Windows thường có phần mở rộng:',o:['.exe','.jpg','.mp3','.docx'],e:'Ngoài ra còn .com, .bat, .msi.'},
+ {q:'Biện pháp bảo vệ dữ liệu là:',o:['Sao lưu thường xuyên, đặt mật khẩu, dùng phần mềm diệt virus','Cài phần mềm không rõ nguồn gốc','Chia sẻ mật khẩu cho bạn','Không bao giờ sao lưu'],e:'Sao lưu ra thiết bị ngoài hoặc lưu trữ đám mây.'}
+],
+i2:[
+ {q:'Mạng xã hội là:',o:['Ứng dụng trên Internet để kết nối, chia sẻ thông tin trong cộng đồng trực tuyến','Một loại máy tính','Một phần mềm diệt virus','Đường dây điện thoại'],e:'Ví dụ: Facebook, Zalo, YouTube...'},
+ {q:'Kênh trao đổi thông tin nào dùng để gửi thư điện tử?',o:['Email','Diễn đàn','Trang web tin tức','Máy in'],e:'Các kênh khác: mạng xã hội, diễn đàn, nhắn tin, gọi video.'},
+ {q:'Khi nhận tin nhắn của người lạ hẹn gặp, em nên:',o:['Không trả lời, báo cho bố mẹ hoặc thầy cô','Đồng ý đi gặp ngay','Gửi địa chỉ nhà','Gửi ảnh cá nhân'],e:'Bảo vệ thông tin cá nhân trên mạng.'},
+ {q:'Ứng xử nào là văn minh trên mạng?',o:['Dùng ngôn ngữ lịch sự, tôn trọng người khác','Bình luận chê bai, xúc phạm','Chia sẻ tin chưa kiểm chứng','Đăng ảnh người khác khi chưa được phép'],e:'Cũng cần kiểm tra nguồn trước khi chia sẻ.'},
+ {q:'Tác hại của nghiện Internet là:',o:['Ảnh hưởng sức khỏe, kết quả học tập và giao tiếp','Học giỏi hơn','Ngủ ngon hơn','Có nhiều thời gian hơn'],e:'Cần dùng Internet điều độ.'},
+ {q:'Bị bắt nạt trên mạng, em nên:',o:['Giữ lại bằng chứng và báo cho người lớn tin cậy','Đáp trả bằng lời lẽ xấu','Im lặng chịu đựng','Xóa hết tài khoản bạn bè'],e:'Không tự giải quyết một mình.'}
+],
+i3:[
+ {q:'Thuật toán tìm kiếm tuần tự thực hiện:',o:['Lần lượt kiểm tra từ đầu đến cuối danh sách','Bắt đầu từ giữa danh sách','Chỉ kiểm tra phần tử cuối','Sắp xếp trước rồi chia đôi'],e:'Dừng khi tìm thấy hoặc hết danh sách.'},
+ {q:'Tìm kiếm nhị phân chỉ áp dụng được khi danh sách:',o:['Đã được sắp xếp','Có ít phần tử','Chưa sắp xếp','Chỉ chứa chữ'],e:'Bắt đầu so sánh với phần tử ở giữa, loại bỏ một nửa mỗi lần.'},
+ {q:'Danh sách 1, 3, 5, 7, 9, 11, 13. Tìm nhị phân số 11, phần tử giữa đầu tiên được so sánh là:',o:['7','11','1','13'],e:'Có 7 phần tử, phần tử giữa là thứ 4 = 7. 11 > 7 nên tìm ở nửa sau.'},
+ {q:'Thuật toán sắp xếp nổi bọt hoạt động bằng cách:',o:['Lặp lại việc đổi chỗ hai phần tử liền kề nếu sai thứ tự','Chọn ngẫu nhiên phần tử','Xóa phần tử lớn nhất','Chia đôi danh sách'],e:'Phần tử lớn dần "nổi" về cuối.'},
+ {q:'Sắp xếp danh sách giúp:',o:['Tìm kiếm nhanh hơn','Danh sách dài hơn','Máy chạy chậm hơn','Không có lợi ích gì'],e:'Ví dụ: tra từ điển theo thứ tự A–Z.'}
+],
+// ===== CÔNG NGHỆ =====
+c1:[
+ {q:'Vai trò của trồng trọt là:',o:['Cung cấp lương thực, thực phẩm, nguyên liệu, thức ăn chăn nuôi, hàng xuất khẩu','Chỉ để làm đẹp','Chỉ cung cấp gỗ','Tạo ra điện'],e:'Trồng trọt là ngành quan trọng của nông nghiệp.'},
+ {q:'Mục đích của làm đất là:',o:['Làm đất tơi xốp, hạn chế cỏ dại','Làm đất cứng hơn','Giảm chất dinh dưỡng','Làm cây chết'],e:'Gồm cày, bừa, lên luống, bón lót.'},
+ {q:'Bón phân trước khi gieo trồng gọi là:',o:['Bón lót','Bón thúc','Bón lá','Tưới tiêu'],e:'Bón thúc là bón trong thời gian cây sinh trưởng.'},
+ {q:'Công việc chăm sóc cây trồng gồm:',o:['Tỉa, dặm cây, làm cỏ, vun xới, tưới tiêu, bón thúc','Chỉ thu hoạch','Chỉ phun thuốc','Chặt cây'],e:'Giúp cây sinh trưởng tốt.'},
+ {q:'Nguyên tắc phòng trừ sâu, bệnh là:',o:['Phòng là chính, trừ sớm, trừ kịp thời','Chỉ phun thuốc thật nhiều','Chờ cây chết mới xử lí','Không cần phòng'],e:'Ưu tiên biện pháp canh tác, sinh học; thuốc hóa học dùng đúng hướng dẫn.'},
+ {q:'Thu hoạch sản phẩm trồng trọt cần đảm bảo:',o:['Đúng độ chín, nhanh gọn, cẩn thận','Thu hoạch càng sớm càng tốt','Thu khi sản phẩm đã hỏng','Không cần cẩn thận'],e:'Giữ chất lượng sản phẩm.'},
+ {q:'Nhân giống vô tính là tạo cây mới từ:',o:['Bộ phận sinh dưỡng (cành, thân, lá, rễ)','Hạt','Hoa','Phấn hoa'],e:'Các cách: giâm cành, chiết cành, ghép.'},
+ {q:'Cắt một đoạn cành rồi cắm xuống đất cho ra rễ là phương pháp:',o:['Giâm cành','Chiết cành','Ghép cành','Gieo hạt'],e:'Chiết cành là cho cành ra rễ ngay trên cây mẹ.'},
+ {q:'Yêu cầu của rau an toàn là:',o:['Dùng nước sạch, không dùng phân tươi, đảm bảo thời gian cách li thuốc','Phun thuốc ngay trước khi hái','Tưới bằng nước thải','Bón nhiều phân tươi'],e:'Dự án trồng rau an toàn.'}
+],
+c2:[
+ {q:'Vai trò của rừng là:',o:['Bảo vệ đất, nguồn nước, điều hòa khí hậu, giữ đa dạng sinh học, cung cấp lâm sản','Chỉ để lấy gỗ','Gây ra lũ lụt','Làm nóng Trái Đất'],e:'Rừng là "lá phổi xanh".'},
+ {q:'Rừng được phân thành mấy loại theo mục đích sử dụng?',o:['3: phòng hộ, đặc dụng, sản xuất','2: tự nhiên và nhân tạo','4 loại','1 loại'],e:'Rừng phòng hộ, rừng đặc dụng, rừng sản xuất.'},
+ {q:'Vườn quốc gia Cúc Phương thuộc loại rừng:',o:['Rừng đặc dụng','Rừng sản xuất','Rừng phòng hộ','Không phải rừng'],e:'Rừng đặc dụng để bảo tồn thiên nhiên, nghiên cứu.'},
+ {q:'Rừng ven biển chắn gió, chắn cát thuộc loại:',o:['Rừng phòng hộ','Rừng sản xuất','Rừng đặc dụng','Rừng trồng lấy gỗ'],e:'Rừng phòng hộ bảo vệ môi trường, chống thiên tai.'},
+ {q:'Trồng rừng thường dùng:',o:['Cây con có bầu hoặc cây con rễ trần','Chỉ gieo hạt trực tiếp','Cây đã già','Cây bị sâu bệnh'],e:'Chọn cây giống khỏe, đúng thời vụ.'},
+ {q:'Việc làm nào góp phần bảo vệ rừng?',o:['Phòng chống cháy rừng, không chặt phá rừng trái phép','Đốt rừng làm rẫy','Săn bắt động vật hoang dã','Xả rác trong rừng'],e:'Mỗi người đều có trách nhiệm bảo vệ rừng.'}
+]};
+
+Q.jg.push(...JG_ADD);Q.bot.push(...BOT_ADD);Object.assign(Q,Q_MORE);
+Object.keys(Q).forEach(k=>Q[k].forEach((x,i)=>{x.id=k+i;x.l=k}));
+const ALL=Object.values(Q).flat();
+const BYID=Object.fromEntries(ALL.map(x=>[x.id,x]));
+
+const HEROES=[
+ {n:'Hiệp sĩ Khiên',c:'#4b9bff',w:'shield'},
+ {n:'Pháp sư Bút',c:'#3ab0c4',w:'quill'},
+ {n:'Xạ thủ Âm tiết',c:'#f0505a',w:'bow'},
+ {n:'Kiếm khách Gió',c:'#ffcd57',w:'blade'}
+];
+const RANKS=[[0,'Tân binh'],[100,'Đồng'],[300,'Bạc'],[600,'Vàng'],[1000,'Bạch kim'],[1500,'Kim cương'],[2200,'Cao thủ'],[3000,'Huyền thoại']];
+const ESSAYS=[
+{k:'de1',tab:'Đề 1 · Người em yêu quý',
+ de:'Trong cuộc sống, có rất nhiều người để lại cho em tình cảm, ấn tượng sâu sắc như bố mẹ, ông bà, bạn bè, thầy cô... Em hãy viết bài văn biểu cảm bày tỏ tình cảm, suy nghĩ của mình về một người mà em yêu quý.',
+ chon:'Gợi ý chọn: mẹ',
+ dy:['Mở bài: giới thiệu mẹ là người em yêu thương nhất','Thân bài: ngoại hình, tính tình, công việc của mẹ; một kỉ niệm (mẹ chăm em ốm); vai trò của mẹ','Kết bài: khẳng định tình yêu, lời hứa của em'],
+ bai:[
+ 'Trong gia đình, ai cũng thương em, nhưng người em yêu quý nhất vẫn là mẹ. Mỗi khi nghĩ đến mẹ, trong lòng em lại dâng lên một cảm giác ấm áp và bình yên đến lạ.',
+ 'Năm nay mẹ em đã ngoài bốn mươi tuổi. Mẹ không cao, dáng người hơi gầy vì những năm tháng tất bật lo cho gia đình. Mái tóc mẹ dài, đen nhánh, nhưng gần đây em đã thấy lấp ló vài sợi bạc. Mỗi lần nhìn thấy những sợi tóc ấy, em lại thấy thương mẹ nhiều hơn. Em thích nhất là đôi mắt của mẹ, đôi mắt hiền như dòng suối mát, lúc nào nhìn em cũng chan chứa yêu thương. Còn đôi bàn tay mẹ thì đã chai sạn, nhưng với em, đó là đôi bàn tay ấm áp nhất trên đời.',
+ 'Mẹ em là người hiền lành, chu đáo và rất đảm đang. Ngày nào mẹ cũng dậy từ sớm để nấu bữa sáng, rồi vội vã đi làm. Buổi tối, dù mệt, mẹ vẫn ngồi bên cạnh hỏi han chuyện học của em. Mẹ ít khi to tiếng; khi em mắc lỗi, mẹ nhẹ nhàng giảng giải để em hiểu ra. Với hàng xóm, mẹ luôn vui vẻ, sẵn lòng giúp đỡ nên ai cũng quý mến mẹ.',
+ 'Em nhớ mãi một lần em bị sốt cao giữa đêm. Mẹ thức trắng bên giường, chốc chốc lại lau người, đắp khăn mát cho em. Trong cơn mê man, em vẫn cảm nhận được bàn tay mẹ đặt lên trán và tiếng mẹ thì thầm: "Con gái mẹ cố lên nhé!". Sáng hôm sau tỉnh dậy, em thấy mẹ ngủ gục bên mép giường, đôi mắt thâm quầng. Lúc ấy em xúc động đến rưng rưng. Em hiểu rằng tình yêu của mẹ dành cho em lớn lao biết nhường nào.',
+ 'Mẹ không chỉ chăm sóc, nuôi dưỡng em mà còn dạy em biết sống tử tế, biết yêu thương mọi người. Mẹ như ngọn hải đăng soi đường, là điểm tựa vững chắc mỗi khi em gặp khó khăn. Có mẹ ở bên, em thấy mình mạnh mẽ hơn rất nhiều.',
+ 'Em yêu mẹ vô cùng. Em tự hứa sẽ học tập thật chăm chỉ, ngoan ngoãn và phụ giúp mẹ việc nhà để mẹ bớt vất vả. Mong mẹ luôn mạnh khỏe để mãi ở bên em.'],
+ meo:['Câu "đôi mắt hiền như dòng suối mát", "Mẹ như ngọn hải đăng" là phép so sánh, giúp bài văn giàu hình ảnh.','Mỗi đoạn thân bài nên có câu bộc lộ cảm xúc: "em lại thấy thương mẹ nhiều hơn", "em xúc động đến rưng rưng".','Kỉ niệm phải là chuyện thật của em, kể ngắn và có chi tiết cụ thể.']},
+{k:'de3',tab:'Đề 3 · Người em yêu quý',
+ de:'Viết bài văn bày tỏ cảm xúc của em về một người mà em yêu quý.',
+ chon:'Gợi ý chọn: bà nội (hoặc ông, bố, thầy cô, bạn thân)',
+ dy:['Mở bài: giới thiệu bà nội và tình cảm của em','Thân bài: hình ảnh bà; tính tình, thói quen; kỉ niệm (bà kể chuyện, dạy nấu ăn); bà quan trọng thế nào với em','Kết bài: tình yêu, mong ước dành cho bà'],
+ bai:[
+ 'Tuổi thơ của em gắn liền với nhiều người thân yêu, nhưng người để lại trong em nhiều kỉ niệm đẹp nhất là bà nội. Chỉ cần nghĩ đến bà, em lại thấy lòng mình dịu lại như được trở về những buổi chiều thơ ấu bình yên.',
+ 'Bà em năm nay đã gần tám mươi tuổi. Mái tóc bà bạc trắng như cước, lúc nào cũng được búi gọn gàng sau gáy. Khuôn mặt bà có nhiều nếp nhăn, nhưng nụ cười thì vẫn hiền hậu, móm mém trông rất đáng yêu. Dáng bà đã hơi còng, bước đi chậm chạp, vậy mà sáng nào bà cũng dậy sớm quét sân, tưới mấy luống rau sau nhà.',
+ 'Bà là người hiền từ và giàu lòng thương người. Ai đến nhà, bà cũng mời bát nước chè xanh, hỏi han ân cần. Bà thương con cháu theo cách rất riêng: để dành cho em quả chuối chín nhất, chiếc bánh ngon nhất. Mỗi lần em về quê, bà lại đứng ở đầu ngõ chờ, đôi mắt mờ đục sáng lên khi thấy em từ xa.',
+ 'Em nhớ nhất những buổi tối mất điện ở quê. Hai bà cháu nằm trên chiếc chõng tre ngoài hiên, bà vừa phe phẩy chiếc quạt nan vừa kể chuyện cổ tích. Gió đồng thổi mát rượi, những vì sao như đang lắng nghe câu chuyện của bà. Bà kể chuyện Tấm Cám, Thạch Sanh, rồi dặn em: "Ở hiền thì gặp lành, cháu ạ". Lời dặn ấy theo em suốt những năm tháng đi học.',
+ 'Với em, bà như cây cổ thụ tỏa bóng mát che chở cả gia đình. Bà dạy em biết lễ phép, biết sẻ chia, biết trân trọng những điều giản dị. Những lúc buồn, chỉ cần được bà xoa đầu, em đã thấy mọi chuyện nhẹ nhàng hơn.',
+ 'Em yêu bà nhiều lắm. Em mong bà luôn khỏe mạnh, sống thật lâu để em còn được nghe bà kể chuyện. Em hứa sẽ học thật giỏi, ngoan ngoãn để bà luôn vui lòng.'],
+ meo:['Nhân hóa: "những vì sao như đang lắng nghe" làm cảnh vật có hồn.','So sánh: "tóc bạc trắng như cước", "bà như cây cổ thụ".','Đề 1 và Đề 3 giống nhau, em có thể chọn người khác để luyện hai bài khác nhau.']},
+{k:'de2',tab:'Đề 2 · Sự việc ấn tượng',
+ de:'Em hãy viết bài văn bày tỏ cảm xúc về một sự việc mà em ấn tượng.',
+ chon:'Gợi ý chọn: buổi lớp em đi thăm và tặng quà các cụ ở viện dưỡng lão',
+ dy:['Mở bài: giới thiệu sự việc, ấn tượng chung','Thân bài: kể theo trình tự (chuẩn bị → đến nơi → hoạt động → chia tay), cảm xúc ở mỗi chặng','Kết bài: ý nghĩa của sự việc, bài học'],
+ bai:[
+ 'Trong năm học vừa qua, có rất nhiều hoạt động thú vị, nhưng em ấn tượng nhất là buổi cả lớp đi thăm các cụ ở viện dưỡng lão. Đó là một ngày giúp em hiểu thêm thế nào là yêu thương và sẻ chia.',
+ 'Trước chuyến đi một tuần, cô chủ nhiệm cùng cả lớp lên kế hoạch. Mỗi bạn góp một ít tiền tiết kiệm, mua bánh sữa, khăn ấm và tự tay viết thiệp. Em cùng nhóm mình tập một tiết mục múa và một bài hát. Ai cũng háo hức, nhưng em cũng hơi lo vì chưa biết các cụ có thích không.',
+ 'Sáng hôm ấy, vừa bước vào sân, chúng em đã thấy các cụ ngồi chờ sẵn. Nhiều cụ tóc bạc phơ, có cụ phải ngồi xe lăn. Thấy chúng em, các cụ cười móm mém, vẫy tay rối rít như đón con cháu đi xa về. Nỗi lo trong em tan biến, thay vào đó là cảm giác thân thuộc lạ kỳ.',
+ 'Chúng em biểu diễn văn nghệ, rồi chia nhau trò chuyện với các cụ. Em ngồi cạnh một cụ bà đã ngoài tám mươi. Bà nắm tay em thật lâu, kể về những đứa cháu ở xa ít khi về thăm. Giọng bà run run, đôi mắt ngấn nước. Em nghe mà thấy nghẹn lại. Em chợt nghĩ đến ông bà của mình và tự trách đã có lúc mải chơi, ít gọi điện hỏi thăm ông bà.',
+ 'Đến lúc chia tay, bà cụ dúi vào tay em một chiếc kẹo nhỏ, dặn: "Cháu học giỏi nhé, lần sau lại đến chơi với bà". Trên đường về, cả lớp không ai nói nhiều, nhưng em biết ai cũng đang xúc động. Những tia nắng chiều như cũng dịu dàng hơn, nhẹ nhàng tiễn chúng em ra về.',
+ 'Buổi thăm viện dưỡng lão đã để lại trong em nhiều cảm xúc khó quên. Em hiểu rằng đôi khi chỉ một cái nắm tay, một lời hỏi han cũng mang lại niềm vui lớn cho người khác. Em tự nhủ sẽ quan tâm nhiều hơn đến ông bà và những người xung quanh mình.'],
+ meo:['Bài về sự việc phải kể theo trình tự diễn biến, mỗi chặng kèm cảm xúc (háo hức, lo lắng, xúc động, nghẹn ngào).','Nhân hóa: "những tia nắng chiều như cũng dịu dàng hơn, nhẹ nhàng tiễn chúng em".','Kết bài nên rút ra bài học thật cụ thể cho bản thân.']},
+{k:'de4',tab:'Đề 4 · Sự việc để lại ấn tượng sâu sắc',
+ de:'Em hãy viết bài văn trình bày cảm xúc đối với một sự việc để lại cho em ấn tượng sâu sắc.',
+ chon:'Gợi ý chọn: lần đầu cả nhà cùng gói bánh chưng đón Tết',
+ dy:['Mở bài: giới thiệu sự việc gói bánh chưng ngày Tết','Thân bài: chuẩn bị nguyên liệu → gói bánh → đêm canh nồi bánh → vớt bánh; cảm xúc từng lúc','Kết bài: ý nghĩa của sự việc với em và gia đình'],
+ bai:[
+ 'Tết năm nào cũng vui, nhưng Tết năm ngoái để lại trong em ấn tượng sâu sắc nhất, vì đó là lần đầu tiên em được cùng cả nhà tự tay gói bánh chưng.',
+ 'Từ chiều hai mươi tám Tết, bố đã chặt lá dong mang về, mẹ ngâm gạo nếp, đãi đỗ xanh, ướp thịt. Em được giao nhiệm vụ lau từng chiếc lá dong cho sạch. Những chiếc lá xanh mướt, thơm mùi hăng hăng của đất trời. Vừa lau lá, em vừa háo hức chờ đến lúc được gói bánh.',
+ 'Sáng hai mươi chín, cả nhà quây quần trên chiếc chiếu trải giữa sân. Ông em là người gói khéo nhất. Ông xếp lá vào khuôn, rải một lớp gạo, một lớp đỗ, đặt miếng thịt vào giữa rồi lại phủ gạo lên, gấp lá và buộc lạt thật chặt. Em làm theo ông, nhưng chiếc bánh đầu tiên méo xệch, gạo trào ra ngoài. Cả nhà bật cười, em thì đỏ mặt. Ông xoa đầu em: "Lần đầu ai cũng vậy, cháu làm lại nhé". Đến chiếc thứ ba, em đã gói được một chiếc bánh vuông vức. Em vui sướng như vừa đạt điểm mười.',
+ 'Tối hôm đó, nồi bánh được bắc lên bếp củi. Ngọn lửa hồng nhảy múa, reo lách tách như cũng đang vui đón Tết. Cả nhà ngồi quanh bếp, bố kể chuyện ngày xưa, mẹ nướng khoai cho em. Khói bếp cay mắt nhưng em không muốn rời đi. Em cảm thấy gia đình mình chưa bao giờ gần gũi đến thế.',
+ 'Sáng hôm sau, khi bố vớt bánh ra, mùi lá dong và gạo nếp chín thơm nức cả gian nhà. Em tìm ngay chiếc bánh do mình gói. Tuy nhỏ hơn bánh của ông, nhưng với em, đó là chiếc bánh quý giá nhất, vì nó chứa đựng công sức và niềm vui của em.',
+ 'Lần gói bánh chưng ấy đã giúp em hiểu vì sao người Việt luôn giữ gìn phong tục này. Chiếc bánh chưng không chỉ là món ăn ngày Tết mà còn là sợi dây gắn kết các thành viên trong gia đình. Em mong Tết nào cả nhà cũng được quây quần bên nồi bánh chưng như thế.'],
+ meo:['Liên hệ với văn bản "Bánh chưng gấc" trong đề cương: cùng chủ đề Tết và tình cảm gia đình.','Nhân hóa: "ngọn lửa hồng nhảy múa, reo lách tách". So sánh: "vui sướng như vừa đạt điểm mười".','Có thể thay bằng sự việc của chính em: lần đầu đạt giải, một chuyến đi xa, một lần mắc lỗi và được tha thứ.']}
+];
+
+
+// ---------- state ----------
+const KEY='arena-hk1-v1';
+let S={name:'Hana',hero:0,xp:0,gold:0,wins:0,games:0,wrong:{},chk:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---------- drawing ----------
+function heroSvg(i,size){
+ const h=HEROES[i]||HEROES[0],c=h.c;
+ const wpn={
+  shield:`<path d="M44 40 l14 4 v12 c0 8-7 13-14 15 c-7-2-14-7-14-15 v-12z" fill="${c}" stroke="#0a1715" stroke-width="2"/><path d="M44 46 v20" stroke="#fff" stroke-width="2" opacity=".7"/>`,
+  quill:`<path d="M58 30 c-10 4-16 16-18 30 l4 1 c4-12 10-22 14-31z" fill="#eef4ef"/><circle cx="58" cy="30" r="5" fill="${c}"/>`,
+  bow:`<path d="M54 26 q14 22 0 44" fill="none" stroke="#c9b48a" stroke-width="3"/><path d="M54 26 v44" stroke="#eef4ef" stroke-width="1"/><path d="M38 48 h22 l-4-3 m4 3 l-4 3" stroke="${c}" stroke-width="2" fill="none"/>`,
+  blade:`<path d="M30 70 l26-40 l4 3 l-26 40z" fill="#dfe8e4"/><path d="M28 66 l8 6" stroke="${c}" stroke-width="4"/>`
+ }[h.w];
+ return `<svg viewBox="0 0 80 80" width="${size}" height="${size}" aria-hidden="true">
+ <circle cx="40" cy="40" r="38" fill="#0a1715" stroke="${c}" stroke-width="3"/>
+ <path d="M16 76 c2-16 12-22 24-22 s22 6 24 22z" fill="${c}"/>
+ <path d="M24 70 c3-8 9-11 16-11" stroke="#0a1715" stroke-opacity=".35" stroke-width="3" fill="none"/>
+ <circle cx="40" cy="34" r="14" fill="#f1c9a5"/>
+ <path d="M25 33 c0-12 8-18 15-18 s15 6 15 18 l-4-2 c-2-6-6-9-11-9 s-9 3-11 9z" fill="${c}"/>
+ <path d="M40 15 l-4 -7 l8 0z" fill="#ffcd57"/>
+ <circle cx="35" cy="36" r="1.8" fill="#13242e"/><circle cx="45" cy="36" r="1.8" fill="#13242e"/>
+ <path d="M36 42 q4 3 8 0" stroke="#13242e" stroke-width="1.5" fill="none"/>
+ ${wpn}</svg>`;
+}
+function towerSvg(dead){
+ return `<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+ <ellipse cx="32" cy="58" rx="20" ry="4" fill="#000" opacity=".4"/>
+ <path d="M20 56 l4-34 h16 l4 34z" fill="${dead?'#3a2a2a':'#5a3438'}"/>
+ <path d="M32 22 h8 l4 34 h-12z" fill="#000" opacity=".25"/>
+ <path d="M16 22 h32 l-4-8 h-24z" fill="${dead?'#4a3a3a':'#f0505a'}"/>
+ ${dead?'<path d="M22 40 l20 -6 M24 48 l16 2" stroke="#000" stroke-width="2"/>':'<circle cx="32" cy="9" r="6" fill="#ff8b92"/><circle cx="32" cy="9" r="3" fill="#fff"/>'}
+ </svg>`;
+}
+function drawMap(){
+ const lane=(k,d,lx,ly,lbl,col)=>`<g class="lane" tabindex="0" role="button" data-l="${k}" aria-label="${lbl}">
+   <path class="hit" d="${d}" stroke="#fff" stroke-opacity="0" stroke-width="34" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="${d}" stroke="#c9b48a" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="${d}" stroke="#a8936a" stroke-width="2" stroke-dasharray="6 8" fill="none"/>
+   <rect x="${lx-58}" y="${ly-13}" width="116" height="26" rx="13" fill="#091614" stroke="${col}" stroke-width="2"/>
+   <text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="15" fill="#eef4ef">${lbl}</text></g>`;
+ const tw=(x,y,c)=>`<g><ellipse cx="${x}" cy="${y+8}" rx="8" ry="3" fill="#000" opacity=".4"/><rect x="${x-5}" y="${y-10}" width="10" height="18" fill="${c}"/><rect x="${x-7}" y="${y-14}" width="14" height="5" fill="#eef4ef"/></g>`;
+ const trees=[[250,300],[205,325],[175,270],[300,305]].map(([x,y])=>`<g><ellipse cx="${x+4}" cy="${y+12}" rx="14" ry="5" fill="#000" opacity=".3"/><circle cx="${x}" cy="${y}" r="15" fill="#1f5a3e"/><circle cx="${x-4}" cy="${y-4}" r="8" fill="#2f7a52"/></g>`).join('');
+ $('map').innerHTML=`<defs><radialGradient id="g" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#24493c"/><stop offset="1" stop-color="#0f2621"/></radialGradient>
+ <linearGradient id="rv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a8ea1"/><stop offset="1" stop-color="#57c6d6"/></linearGradient></defs>
+ <rect width="400" height="400" fill="url(#g)"/>
+ <path d="M40 40 C150 130 250 270 360 360" stroke="url(#rv)" stroke-width="40" fill="none" opacity=".85"/>
+ <path d="M40 40 C150 130 250 270 360 360" stroke="#bfeaf1" stroke-width="2" fill="none" opacity=".4" stroke-dasharray="3 10"/>
+ ${trees}
+ ${lane('s:van','M50 345 L50 50 L345 50',100,50,'Ngữ văn','#4b9bff')}
+ ${lane('s:toan','M62 338 L338 62',200,200,'Toán','#ffcd57')}
+ ${lane('s:anh','M55 350 L350 350 L350 55',300,322,'Tiếng Anh','#f0505a')}
+ <g class="lane" tabindex="0" role="button" data-l="s:khtn" aria-label="Khoa học tự nhiên">
+   <path class="hit" d="M112 200 h0" stroke="#fff" stroke-opacity="0" stroke-width="60" stroke-linecap="round"/>
+   <circle cx="112" cy="196" r="24" fill="#2f7a52" stroke="#5fbf6a" stroke-width="3"/>
+   <path d="M102 202 l10-18 l10 18z" fill="#c9e8b0"/>
+   <rect x="62" y="228" width="100" height="26" rx="13" fill="#091614" stroke="#5fbf6a" stroke-width="2"/>
+   <text x="112" y="246" text-anchor="middle" font-size="15" fill="#eef4ef">KHTN</text></g>
+ <g class="lane" tabindex="0" role="button" data-l="s:sudia" aria-label="Lịch sử – Địa lí">
+   <path class="hit" d="M185 110 h0" stroke="#fff" stroke-opacity="0" stroke-width="60" stroke-linecap="round"/>
+   <circle cx="185" cy="105" r="24" fill="#5a3a20" stroke="#e8945a" stroke-width="3"/>
+   <path d="M173 115 v-16 l12-8 l12 8 v16z" fill="#f3c9a3"/><rect x="181" y="105" width="8" height="10" fill="#5a3a20"/>
+   <rect x="135" y="135" width="100" height="26" rx="13" fill="#091614" stroke="#e8945a" stroke-width="2"/>
+   <text x="185" y="153" text-anchor="middle" font-size="15" fill="#eef4ef">Sử – Địa</text></g>
+ <g class="lane" tabindex="0" role="button" data-l="boss" aria-label="Rồng thần: tổng ôn">
+   <path class="hit" d="M305 215 h0" stroke="#fff" stroke-opacity="0" stroke-width="64" stroke-linecap="round"/>
+   <ellipse cx="305" cy="215" rx="34" ry="24" fill="#3a1f0d" stroke="#ffcd57" stroke-width="3"/>
+   <path d="M285 221 q8-26 22-16 q6-14 18-4 l-6 6 q8 4 2 12 q-14 -6 -20 6 z" fill="#ffcd57"/>
+   <circle cx="315" cy="207" r="2" fill="#3a1f0d"/>
+   <rect x="255" y="245" width="100" height="26" rx="13" fill="#091614" stroke="#ffcd57" stroke-width="2"/>
+   <text x="305" y="263" text-anchor="middle" font-size="15" fill="#ffcd57">Rồng thần</text></g>
+ ${tw(50,250,'#4b9bff')}${tw(250,50,'#f0505a')}${tw(120,280,'#4b9bff')}${tw(280,120,'#f0505a')}${tw(150,350,'#4b9bff')}${tw(350,150,'#f0505a')}
+ <g><circle cx="44" cy="356" r="30" fill="#163a66" stroke="#4b9bff" stroke-width="4"/><path d="M30 364 l14-24 l14 24z" fill="#4b9bff"/><text x="44" y="396" text-anchor="middle" font-size="13" fill="#9fc8ff">Nhà mình</text></g>
+ <g><circle cx="356" cy="44" r="30" fill="#5a1d22" stroke="#f0505a" stroke-width="4"/><path d="M342 52 l14-24 l14 24z" fill="#f0505a"/><text x="356" y="16" text-anchor="middle" font-size="13" fill="#ffb3b8">Nhà địch</text></g>`;
+ $('map').querySelectorAll('.lane').forEach(g=>{
+  g.addEventListener('click',()=>start(g.dataset.l));
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();start(g.dataset.l)}});
+ });
+}
+
+// ---------- home ----------
+function rankOf(xp){let r=RANKS[0],n=null;for(let i=0;i<RANKS.length;i++){if(xp>=RANKS[i][0]){r=RANKS[i];n=RANKS[i+1]||null}}return{r,n}}
+function renderHome(){
+ const {r,n}=rankOf(S.xp);
+ $('pAvatar').innerHTML=heroSvg(S.hero,88);
+ $('pName').textContent=S.name||'Tuyển thủ';
+ $('pRank').textContent=r[1];
+ $('pXp').style.width=(n?Math.round((S.xp-r[0])/(n[0]-r[0])*100):100)+'%';
+ $('pNext').textContent=n?`${S.xp} KN · còn ${n[0]-S.xp} KN để lên ${n[1]}`:`${S.xp} KN · hạng cao nhất`;
+ $('sWin').textContent=S.wins;$('sGold').textContent=S.gold;$('sWrong').textContent=Object.keys(S.wrong).length;
+ $('heroes').innerHTML=HEROES.map((h,i)=>`<button data-h="${i}" aria-pressed="${i===S.hero}">${heroSvg(i,64)}${h.n}</button>`).join('');
+ const nWrong=Object.keys(S.wrong).length;
+ $('lanes').innerHTML=SUBJ.map(x=>{const cnt=x.tp.reduce((a,t)=>a+Q[t[0]].length,0);
+  return `<div class="card subj"><div class="hd"><span class="ic" style="background:${x.c}">${x.s}</span><div><h3>${x.n}</h3><div class="muted">${x.src} · ${cnt} câu</div></div><button class="btn" data-m="s:${x.k}">Cả môn</button></div>
+  <div class="chips">${x.tp.map(t=>`<button data-m="t:${t[0]}">${t[1]}<small>${Q[t[0]].length}</small></button>`).join('')}</div></div>`}).join('')
+ +`<div class="card subj"><div class="hd"><span class="ic" style="background:var(--gold)">★</span><div><h3>Rồng thần</h3><div class="muted">15 câu trộn cả 8 môn · ${ALL.length} câu</div></div><button class="btn" data-m="boss">Vào trận</button></div></div>
+ <div class="card subj"><div class="hd"><span class="ic" style="background:#c58bff">↺</span><div><h3>Hồi sinh</h3><div class="muted">Làm lại câu từng sai · ${nWrong} câu</div></div><button class="btn" data-m="rev">Vào trận</button></div></div>`;
+}
+$('heroes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.hero=+b.dataset.h;save();renderHome()});
+$('lanes').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)start(b.dataset.m)});
+$('nameIn').value=S.name;
+$('nameIn').addEventListener('input',e=>{S.name=e.target.value.trim().slice(0,20);save();$('pName').textContent=S.name||'Tuyển thủ'});
+
+// ---------- views ----------
+function show(v){
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
+ window.scrollTo(0,0);
+}
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(M&&!M.over&&!confirmLeave())return;if(b.dataset.v==='home')renderHome();show(b.dataset.v)});
+function confirmLeave(){M=null;return true}
+
+// ---------- match ----------
+let M=null;
+function start(k){
+ let pool;
+ if(k==='rev'){pool=Object.keys(S.wrong).map(id=>BYID[id]).filter(Boolean);
+  if(!pool.length){flash('Chưa có câu nào cần hồi sinh','Chơi các đường khác trước nhé');return}}
+ else if(k==='boss')pool=ALL;
+ else if(k.startsWith('s:'))pool=SUBJ.find(x=>x.k===k.slice(2)).tp.flatMap(t=>Q[t[0]]);
+ else pool=Q[k.slice(2)];
+ const n=k==='boss'?15:Math.min(10,pool.length);
+ const qs=shuf(pool).slice(0,n).map(q=>q.o?{...q,opts:shuf(q.o.map((t,i)=>({t,ok:i===0})))}:{...q});
+ const need=Math.max(1,Math.ceil(n*(k==='boss'?0.8:0.7)));
+ M={k,qs,i:0,hp:100,tower:100,dmg:100/need,loss:k==='boss'?20:25,streak:0,ok:0,log:[],over:false};
+ const title=k==='boss'?'Rồng thần · Tổng ôn':k==='rev'?'Hồi sinh · Câu từng sai':k.startsWith('s:')?SUBJ.find(x=>x.k===k.slice(2)).n+' · Cả môn':TOPIC[k.slice(2)].s.n+' · '+TOPIC[k.slice(2)].n;
+ $('mLane').innerHTML=`VS<small>${esc(title)}</small>`;
+ $('mMe').innerHTML=heroSvg(S.hero,64);$('mMeName').textContent=S.name||'Tuyển thủ';
+ show('match');renderQ();
+}
+function bars(){
+ $('hpMe').style.width=Math.max(0,M.hp)+'%';$('hpMeT').textContent=Math.max(0,M.hp)+' máu';
+ $('hpT').style.width=Math.max(0,M.tower)+'%';$('hpTT').textContent=Math.max(0,Math.round(M.tower))+'%';
+ $('mTower').innerHTML=towerSvg(M.tower<=0);
+}
+function renderQ(){
+ bars();
+ const q=M.qs[M.i];
+ $('qNum').textContent=`Câu ${M.i+1}/${M.qs.length}`;
+ $('qStreak').textContent=M.streak>1?`Chuỗi ${M.streak} hạ gục`:'';
+ // allow <u> only in our own fixed text
+ $('qText').innerHTML=esc(q.q).replace(/&lt;(\/?)u&gt;/g,'<$1u>');
+ $('qExpl').className='expl';$('next').hidden=true;
+ if(q.opts){
+  $('qAns').innerHTML='<div class="opts">'+q.opts.map((o,i)=>`<button data-i="${i}"><b>${'ABCD'[i]}</b>${esc(o.t)}</button>`).join('')+'</div>';
+  $('qAns').querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)answer(+b.dataset.i)});
+ }else{
+  $('qAns').innerHTML='<form class="typed" id="tf"><input class="txt" id="tIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ đáp án"><button class="btn">Ra đòn</button></form>';
+  $('tf').addEventListener('submit',e=>{e.preventDefault();const v=$('tIn').value;if(v.trim())answer(v)});
+  $('tIn').focus({preventScroll:true});
+ }
+}
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,]+$/,'').replace(/\s+/g,' ').trim();
+function answer(a){
+ const q=M.qs[M.i];let ok,right,given;
+ if(q.opts){
+  ok=q.opts[a].ok;right=q.opts.find(o=>o.ok).t;given=q.opts[a].t;
+  $('qAns').querySelectorAll('button').forEach((b,i)=>{b.disabled=true;if(q.opts[i].ok)b.classList.add('ok');else if(i===a)b.classList.add('no')});
+ }else{
+  given=a;ok=q.t.some(t=>norm(t)===norm(a));right=q.t[0];
+  $('tIn').disabled=true;$('tf').querySelector('button').disabled=true;
+ }
+ if(ok){
+  M.ok++;M.streak++;M.tower-=M.dmg;
+  if(M.k==='rev')delete S.wrong[q.id];
+  const call=['','','Hạ gục kép!','Hạ gục ba!','Hạ gục bốn!','Huỷ diệt!'];
+  if(M.ok===1&&M.i===0)flash('Đòn đầu tiên!','+'+Math.round(M.dmg)+'% sát thương');
+  else if(M.streak>=2)flash(call[Math.min(M.streak,5)]||'Huỷ diệt!',`Chuỗi ${M.streak}`);
+ }else{
+  M.streak=0;M.hp-=M.loss;S.wrong[q.id]=1;
+  $('qbox').classList.remove('shake');void $('qbox').offsetWidth;$('qbox').classList.add('shake');
+ }
+ M.log.push({q,ok,right,given});
+ save();bars();
+ $('qExpl').innerHTML=(ok?'<strong class="ok">Chính xác!</strong> ':`<strong class="no">Chưa đúng.</strong> Đáp án: <b>${esc(right)}</b>. `)+esc(q.e);
+ $('qExpl').className='expl on';
+ const last=M.hp<=0||M.i===M.qs.length-1||M.tower<=0.01;
+ $('next').textContent=last?'Xem kết quả':'Tiếp tục';$('next').hidden=false;$('next').focus({preventScroll:true});
+}
+$('next').addEventListener('click',()=>{
+ if(M.hp<=0||M.i===M.qs.length-1||M.tower<=0.01)return finish();
+ M.i++;renderQ();
+});
+$('quit').addEventListener('click',()=>{M=null;renderHome();show('home')});
+function finish(){
+ M.over=true;
+ const win=M.tower<=0.01&&M.hp>0;
+ const xp=M.ok*10+(win?50:0)+(M.k==='boss'&&win?50:0),gold=M.ok*25+(win?100:0);
+ S.xp+=xp;S.gold+=gold;S.games++;if(win)S.wins++;save();
+ $('rTitle').textContent=win?'Chiến thắng':'Thất bại';$('rTitle').className=win?'win':'lose';
+ $('rSub').textContent=win?'Trụ địch đã sụp đổ. Làm tốt lắm!':M.hp<=0?'Hết máu rồi. Xem lại lời giải bên dưới rồi đánh lại nhé.':'Trụ địch còn '+Math.round(M.tower)+'% máu. Cần thêm vài câu đúng nữa.';
+ $('rOk').textContent=`${M.ok}/${M.log.length}`;$('rXp').textContent='+'+xp;$('rGold').textContent='+'+gold;
+ const bad=M.log.filter(x=>!x.ok);
+ $('review').innerHTML=bad.length?'<h3>Câu cần xem lại</h3>'+bad.map(x=>`<div class="card"><p>${esc(x.q.q).replace(/&lt;(\/?)u&gt;/g,'<$1u>')}</p><p class="muted">Em chọn: ${esc(x.given)}</p><p>Đáp án: <b style="color:#5fe39b">${esc(x.right)}</b></p><p class="muted">${esc(x.q.e)}</p></div>`).join(''):'<p class="muted" style="text-align:center">Không sai câu nào. Hoàn hảo!</p>';
+ if(win)flash('Chiến thắng!','+'+xp+' KN');
+ show('result');
+}
+$('again').addEventListener('click',()=>start(M?M.k:'s:van'));
+$('toHome').addEventListener('click',()=>{renderHome();show('home')});
+
+let ft;
+function flash(t,s){const b=$('banner');b.innerHTML=esc(t)+(s?`<small>${esc(s)}</small>`:'');b.classList.add('on');clearTimeout(ft);ft=setTimeout(()=>b.classList.remove('on'),1100)}
+
+// ---------- notes & writing ----------
+$('noteSub').innerHTML=SUBJ.map((x,i)=>`<button data-n="${x.k}" aria-pressed="${i===0}">${x.n}</button>`).join('');
+$('noteSub').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ $('noteSub').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ SUBJ.forEach(x=>{const el=$('n-'+x.k);if(el)el.hidden=x.k!==b.dataset.n})});
+ESSAYS.sort((x,y)=>x.k<y.k?-1:1);
+$('esTabs').innerHTML=ESSAYS.map((x,i)=>`<button data-e="${i}" aria-pressed="${i===0}">${esc(x.tab)}</button>`).join('');
+function renderEssay(i){const x=ESSAYS[i],n=x.bai.length;
+ const part=j=>j===0?'Mở bài':j===n-1?'Kết bài':'Thân bài';
+ $('essay').innerHTML=`<div class="card"><h3>Đề bài</h3><p class="de">${esc(x.de)}</p><p class="muted">${esc(x.chon)}</p>
+ <h3 style="margin-top:12px">Dàn ý</h3><ol>${x.dy.map(d=>`<li>${esc(d)}</li>`).join('')}</ol>
+ <h3 style="margin-top:12px">Mẹo ghi điểm</h3><ul>${x.meo.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></div>
+ <article class="paper"><h3>Bài gợi ý</h3>${x.bai.map((p,j)=>`${j===0||j===n-1||j===1?`<span class="lbl">${part(j)}</span>`:''}<p>${esc(p)}</p>`).join('')}</article>`}
+$('esTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ $('esTabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderEssay(+b.dataset.e)});
+renderEssay(0);
+
+addEventListener('claude:export',e=>e.detail.setRows('#lanes',ALL.map(x=>({'Môn':TOPIC[x.l].s.n,'Chủ đề':TOPIC[x.l].n,'Câu hỏi':x.q.replace(/<\/?u>/g,''),'Đáp án':x.o?x.o[0]:x.t[0],'Giải thích':x.e}))));
+
+drawMap();renderHome();
+}
+</script>
+</body>
+</html>
